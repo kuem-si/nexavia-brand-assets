@@ -1,0 +1,186 @@
+/* Nexavia layer for DevExtreme 26.2.3 (Generic base, ADR 0004). Status: PROPOSED (ADR 0021).
+   Hand-written source; build-theme.mjs copies it to css/nexavia-devextreme.css.
+
+   What ThemeBuilder cannot express: shape (pill controls, 16 px containers), one focus ring for every focusable widget,
+   typography roles, density, high-contrast cues, forced colours and reduced motion. Colours come only from --nx-* tokens
+   (dist/web/nexavia.tokens.css), so this one file serves light, dark, light-hc and dark-hc.
+
+   Load order:  @layer shell, dx, nexavia, overrides;
+     dist/web/nexavia.tokens.css            (no layer)
+     css/dx.nexavia-enterprise.<mode>.css   (layer dx)
+     css/nexavia-devextreme.css             (this file, layer nexavia)
+   No unscoped !important except in the reduced-motion block. No blurred shadows (ADR 0012): overlays keep the
+   DevExtreme platform shadow. Selectors use only public DevExtreme state classes. */
+@layer nexavia {
+  /* This layer sits above the generated theme, so it never sets a colour on a broad selector: that would beat every
+     state rule of the dx layer. Colours here are scoped to one state each. */
+  .dx-widget, .dx-widget input, .dx-widget textarea, .dx-overlay-wrapper { font-family: var(--nx-font-family-ui); }
+
+  /* ---- Shape -------------------------------------------------------------------------------------------------
+     Controls are pills (component.control.radius). Editors use half the control height so a wrapping TagBox stays
+     even. Containers use radius.lg, overlays radius.md, data marks and grid cells stay square. */
+  .dx-button { border-radius: var(--nx-component-control-radius); }
+  .dx-button-has-text .dx-button-content { padding-inline: 16px; }
+  .dx-button-has-text.dx-button-has-icon .dx-button-content { padding-inline: 12px 16px; }
+  .dx-buttongroup .dx-buttongroup-item { border-radius: 0; }
+  .dx-buttongroup .dx-buttongroup-first-item { border-start-start-radius: var(--nx-component-control-radius); border-end-start-radius: var(--nx-component-control-radius); }
+  .dx-buttongroup .dx-buttongroup-last-item { border-start-end-radius: var(--nx-component-control-radius); border-end-end-radius: var(--nx-component-control-radius); }
+  .dx-buttongroup .dx-buttongroup-item.dx-item-selected.dx-button-mode-outlined { background-color: color-mix(in srgb, var(--nx-member-accent) 14%, var(--nx-color-surface-raised)); color: var(--nx-color-text-primary); }
+  .dx-dropdownbutton .dx-buttongroup { border-radius: var(--nx-component-control-radius); }
+
+  :where(.dx-texteditor.dx-editor-outlined, .dx-texteditor.dx-editor-filled):not(.dx-textarea):not(.dx-htmleditor) { border-radius: calc(var(--nx-component-control-height) / 2); }
+  :where(.dx-texteditor.dx-editor-outlined, .dx-texteditor.dx-editor-filled):not(.dx-textarea):not(.dx-htmleditor):not(.dx-colorbox):not(.dx-tagbox):not(:where(.dx-timeview, .dx-colorview) *) .dx-texteditor-input { padding-inline-start: 14px; }
+  :where(.dx-texteditor.dx-editor-outlined):not(.dx-textarea):not(.dx-htmleditor) .dx-texteditor-label { inset-inline-start: 5px; }
+  .dx-textarea.dx-editor-outlined, .dx-htmleditor.dx-htmleditor-outlined { border-radius: var(--nx-radius-md); }
+  .dx-tag-content { border-radius: var(--nx-component-control-radius); padding-inline: 10px 26px; }
+  .dx-tagbox .dx-tag-container { padding-inline-start: 6px; }
+  .dx-texteditor-buttons-container .dx-button { border-radius: var(--nx-component-control-radius); }
+  .dx-dropdowneditor-button { border-radius: 0 var(--nx-component-control-radius) var(--nx-component-control-radius) 0; }
+  /* Compact editors inside pickers (time view hours/minutes, colour view channels) keep the base radius and padding. */
+  :where(.dx-timeview, .dx-colorview) .dx-texteditor.dx-editor-outlined { border-radius: var(--nx-radius-sm); }
+  :where(.dx-timeview, .dx-colorview) .dx-texteditor.dx-editor-outlined .dx-texteditor-input { padding-inline-start: 6px; }
+  /* Editors inside grids and the filter row keep square cells for density. */
+  :where(.dx-datagrid, .dx-treelist, .dx-pivotgrid, .dx-scheduler, .dx-cardview, .dx-filemanager, .dx-gantt) .dx-texteditor { border-radius: var(--nx-radius-sm); }
+  :where(.dx-datagrid, .dx-treelist, .dx-pivotgrid) .dx-texteditor .dx-texteditor-input { padding-inline-start: 9px; }
+
+  .dx-checkbox-icon { border-radius: 4px; }
+  .dx-overlay-content, .dx-popup-wrapper > .dx-overlay-content, .dx-dropdowneditor-overlay > .dx-overlay-content { border-radius: var(--nx-radius-md); }
+  .dx-dropdowneditor-overlay > .dx-overlay-content, .dx-dropdownbutton-popup-wrapper > .dx-overlay-content, .dx-context-menu .dx-overlay-content, .dx-menu-base .dx-submenu, .dx-dropdownmenu-popup-wrapper > .dx-overlay-content { border: 1px solid var(--nx-color-border-subtle); }
+  .dx-popup-title { border-bottom-color: var(--nx-color-border-subtle); padding-inline: 20px; }
+  .dx-popup-title .dx-toolbar-label { font: var(--nx-type-heading); }
+  .dx-popup-content { padding-inline: 20px; }
+  .dx-popup-bottom.dx-toolbar { padding-inline: 20px; }
+  .dx-toast-content { border-radius: var(--nx-radius-md); font-weight: 600; }
+  .dx-tooltip-wrapper .dx-overlay-content, .dx-popover-wrapper .dx-overlay-content { border-color: var(--nx-color-border-strong); }
+  .dx-tooltip-wrapper .dx-overlay-content .dx-popup-content { font: var(--nx-type-caption); padding: 6px 10px; }
+  .dx-progressbar-container, .dx-progressbar-range { border-radius: var(--nx-component-control-radius); }
+  .dx-progressbar-container { height: 8px; border: 0; }
+  .dx-progressbar-range { border: 0; }
+  .dx-slider-handle { border-radius: 50%; }
+  .dx-slider-bar, .dx-slider-range { border-radius: var(--nx-component-control-radius); }
+  .dx-accordion-item { border-radius: 0; }
+  .dx-accordion-item:first-child { border-start-start-radius: var(--nx-radius-lg); border-start-end-radius: var(--nx-radius-lg); }
+  .dx-accordion-item:last-child { border-end-start-radius: var(--nx-radius-lg); border-end-end-radius: var(--nx-radius-lg); }
+  .dx-accordion-item-title { font-weight: 600; }
+  .dx-tile { border-radius: var(--nx-radius-lg); }
+  .dx-gallery, .dx-gallery-item { border-radius: var(--nx-radius-lg); }
+  .dx-fileuploader-input-wrapper { border-radius: var(--nx-radius-md); }
+  .dx-fileuploader-dragover .dx-fileuploader-input-wrapper { border-color: var(--nx-member-accent); }
+  .dx-badge { border-radius: var(--nx-component-control-radius); font-weight: 700; }
+
+  /* ---- Diagram canvas: devexpress-diagram draws a white page with black shapes in every theme. The page, default
+     shapes and connectors follow the appearance; shapes with their own style (styleExpr) keep it, inline style wins. */
+  .dxdi-canvas .page { fill: var(--nx-color-surface-raised); }
+  .dxdi-canvas .grid-outer-line { stroke: var(--nx-color-border-subtle); }
+  .dxdi-canvas .grid-inner-line { stroke: color-mix(in srgb, var(--nx-color-border-subtle) 45%, transparent); }
+  .dxdi-canvas :is(.shape, .toolbox-item) :is(rect, path, line, ellipse):not(.selector) { fill: var(--nx-color-surface-raised); stroke: var(--nx-color-text-primary); }
+  .dxdi-canvas :is(.shape, .toolbox-item) text { fill: var(--nx-color-text-primary); }
+  .dxdi-canvas .connector :is(path, line):not(.selector) { stroke: var(--nx-color-text-primary); }
+  .dxdi-canvas .connector path.filled-line-ending, .dxdi-canvas .connector text { fill: var(--nx-color-text-primary); }
+  .dxdi-canvas .connector path.outlined-line-ending, .dxdi-canvas :is(.selection-mark, .connection-point, .connector-point-mark) { fill: var(--nx-color-surface-raised); }
+  .dxdi-canvas .shape.container > rect:first-child { fill: transparent; }
+
+  /* ---- Gantt task titles (26.2.3 axe run): the theme writes #fff on the task bar, which is the member accent. In dark
+     appearances the accent is light, so the title takes the on-accent token instead (2.4–3.2:1 before). */
+  .dx-gantt .dx-gantt-taskWrapper .dx-gantt-task:not(.dx-gantt-parent) .dx-gantt-titleIn { color: var(--nx-member-on-accent); }
+
+  /* ---- Typography ---------------------------------------------------------------------------------------------- */
+  .dx-field-item-label-text, .dx-field-label { color: var(--nx-color-text-secondary); font-weight: 600; }
+  .dx-form-group-caption { font: var(--nx-type-heading); color: var(--nx-color-text-primary); }
+  .dx-field-item-required-mark { color: var(--nx-color-text-secondary); font-weight: 400; }
+  .dx-tab-text, .dx-menu-item-text, .dx-treeview-item-content > span { font-weight: 500; }
+  .dx-tab.dx-tab-selected .dx-tab-text { font-weight: 700; }
+  :where(.dx-datagrid, .dx-treelist, .dx-cardview) .dx-header-row > td, .dx-datagrid-headers .dx-header-row > td { color: var(--nx-color-text-secondary); font-weight: 600; }
+  .dx-datagrid-group-panel .dx-group-panel-message { color: var(--nx-color-text-muted); }
+  .dx-datagrid-summary-item, .dx-datagrid-total-footer .dx-datagrid-summary-item { color: var(--nx-color-text-secondary); font-weight: 600; }
+  .dx-list-group-header { font: var(--nx-type-label); letter-spacing: var(--nx-type-label-tracking); text-transform: uppercase; color: var(--nx-color-text-muted); border-bottom-color: var(--nx-color-border-subtle); }
+  .dx-scheduler-header-panel-cell, .dx-scheduler-time-panel-cell { color: var(--nx-color-text-secondary); }
+  .dx-scheduler-date-table-other-month { opacity: 1; }
+  .dx-scheduler-date-table-other-month .dx-scheduler-date-table-cell-text { color: var(--nx-color-text-muted); }
+  /* Dates outside min/max are disabled: muted text plus a strike-through, so they read as unavailable, not as faint. */
+  .dx-calendar-cell.dx-calendar-empty-cell { color: var(--nx-color-text-muted); text-decoration: line-through; }
+  .dx-calendar-navigator .dx-button-text, .dx-calendar-caption-button .dx-button-text { font-weight: 700; }
+
+  /* ---- Density: grid rows follow component.grid.row-height (40 px); .nx-compact gives 30 px ------------------------ */
+  :where(.dx-datagrid, .dx-treelist) .dx-row.dx-data-row > td:not(.dx-editor-cell), :where(.dx-datagrid, .dx-treelist) .dx-header-row > td { padding-block: 10px; }
+  .nx-compact :where(.dx-datagrid, .dx-treelist) .dx-row.dx-data-row > td:not(.dx-editor-cell) { padding-block: 5px; }
+
+  /* TreeList expanders are 16 px; padding with a matching negative margin gives a 24 px target (WCAG 2.5.8) without moving the icon. */
+  .dx-treelist-rowsview .dx-row > td.dx-treelist-cell-expandable :is(.dx-treelist-expanded, .dx-treelist-collapsed) { box-sizing: content-box; height: 16px; padding: 4px; margin: -4px; }
+  .dx-treelist-rowsview .dx-row > td.dx-treelist-cell-expandable :is(.dx-treelist-expanded, .dx-treelist-collapsed)::before { top: 50%; left: 4px; }
+
+  .dx-treelist-rowsview .dx-row > td.dx-treelist-cell-expandable .dx-treelist-select-checkbox-container { margin-inline-start: 6px; }
+  .dx-treelist-rowsview .dx-treelist-select-checkbox-container .dx-checkbox { box-sizing: content-box; padding: 4px; margin: -4px; }
+  .dx-calendar-week-number-cell, .dx-calendar-body .dx-week-number-header { color: var(--nx-color-text-secondary); }
+  .dx-calendar-week-number-cell.dx-calendar-week-selection { background-color: var(--nx-color-surface-sunken); }
+
+  /* ---- Selection and grids --------------------------------------------------------------------------------------
+     Selection is a tint plus an inset accent bar, so it never relies on colour alone. */
+  :where(.dx-datagrid, .dx-treelist) .dx-row.dx-selection > td:first-child { box-shadow: inset 3px 0 0 var(--nx-member-accent); }
+  .dx-list-item.dx-list-item-selected, .dx-treeview-node.dx-state-selected > .dx-treeview-item { box-shadow: inset 3px 0 0 var(--nx-member-accent); }
+  .dx-treeview-node.dx-state-selected > .dx-treeview-item, .dx-filemanager .dx-treeview-node.dx-filemanager-focused-item > .dx-treeview-item { background-color: color-mix(in srgb, var(--nx-member-accent) 13%, var(--nx-color-surface-raised)); color: var(--nx-color-text-primary); }
+  .dx-menu-item-selected { box-shadow: inset 0 -2px 0 var(--nx-member-accent); }
+  .dx-datagrid-rowsview .dx-master-detail-row > td { background: var(--nx-color-surface-canvas); }
+  .dx-datagrid .dx-header-filter-empty, .dx-treelist .dx-header-filter-empty { color: var(--nx-color-text-muted); }
+  .dx-datagrid .dx-header-filter:not(.dx-header-filter-empty), .dx-treelist .dx-header-filter:not(.dx-header-filter-empty) { color: var(--nx-member-accent); }
+  .dx-datagrid .dx-row-lines > td, .dx-treelist .dx-row-lines > td { border-bottom-color: var(--nx-color-border-subtle); }
+  .dx-pivotgrid .dx-pivotgrid-area-data .dx-total, .dx-pivotgrid .dx-grandtotal { font-weight: 700; }
+
+  /* ---- Tabs: selected tab gets an accent underline (shape + weight, not colour alone) ------------------------- */
+  .dx-tabs .dx-tab.dx-tab-selected { box-shadow: inset 0 -3px 0 var(--nx-member-accent); }
+  .dx-tabs-vertical .dx-tab.dx-tab-selected { box-shadow: inset 3px 0 0 var(--nx-member-accent); }
+
+  /* ---- One focus ring ---------------------------------------------------------------------------------------------
+     2 px member focus colour with a 2 px offset on stand-alone controls; inset inside lists, grids and trees. */
+  :where(.dx-button, .dx-buttongroup-item, .dx-texteditor:not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid) .dx-texteditor), .dx-checkbox .dx-checkbox-icon, .dx-radiobutton .dx-radiobutton-icon, .dx-switch .dx-switch-container, .dx-slider-handle, .dx-gallery-indicator, .dx-fileuploader-button, .dx-tag-remove-button).dx-state-focused,
+  .dx-checkbox.dx-state-focused .dx-checkbox-icon, .dx-radiobutton.dx-state-focused .dx-radiobutton-icon, .dx-switch.dx-state-focused .dx-switch-container, .dx-slider.dx-state-focused .dx-slider-handle,
+  .dx-texteditor.dx-state-focused:not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid, .dx-scheduler) .dx-texteditor) {
+    outline: var(--nx-stroke-focus) solid var(--nx-member-focus); outline-offset: 2px;
+  }
+  /* Collection items carry .dx-state-focused even while the widget is not focused, so the ring needs a focused owner. */
+  :is(.dx-state-focused, :focus-within) > * :where(.dx-tab, .dx-list-item, .dx-menu-item, .dx-accordion-item, .dx-tile, .dx-stepper-step).dx-state-focused,
+  :is(.dx-state-focused, :focus-within) .dx-treeview-node.dx-state-focused > .dx-treeview-item {
+    outline: var(--nx-stroke-focus) solid var(--nx-member-focus); outline-offset: -2px;
+  }
+
+  /* ---- Validation: critical 2 px border plus a text message below the field (never colour or icon alone) ---- */
+  .dx-texteditor.dx-editor-outlined.dx-invalid, .dx-texteditor.dx-invalid.dx-state-focused { border-color: var(--nx-color-status-critical); border-width: 2px; }
+  .dx-invalid-message.dx-invalid-message-always > .dx-overlay-content, .dx-invalid-message.dx-invalid-message-auto > .dx-overlay-content { border-radius: var(--nx-radius-sm); }
+  .dx-invalid-message.dx-invalid-message-always > .dx-overlay-content { background: transparent; color: var(--nx-color-status-critical); border: 0; box-shadow: none; padding: 4px 0 0; font: var(--nx-type-caption); font-weight: 600; white-space: normal; }
+  .dx-validationsummary-item { color: var(--nx-color-status-critical); font-weight: 600; }
+  .dx-validationsummary { padding: 12px 14px; border-radius: var(--nx-radius-md); background: var(--nx-color-surface-sunken); box-shadow: inset 3px 0 0 var(--nx-color-status-critical); }
+  .dx-validationsummary:empty { display: none; }
+
+  /* ---- Touch: a coarse pointer raises stand-alone controls to size.target.min-touch (48 px) ---------------------- */
+  @media (pointer: coarse) {
+    .dx-button:not(:where(.dx-datagrid, .dx-treelist, .dx-texteditor-buttons-container) .dx-button), .dx-texteditor:not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid) .dx-texteditor) { min-height: var(--nx-size-target-min-touch); }
+    .dx-texteditor:not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid) .dx-texteditor) .dx-texteditor-container { min-height: calc(var(--nx-size-target-min-touch) - 2px); }
+    .dx-button-content { display: flex; align-items: center; justify-content: center; min-height: 100%; }
+    .dx-list-item-content, .dx-treeview-item, .dx-menu-item-content { min-height: var(--nx-size-target-min-touch); box-sizing: border-box; display: flex; align-items: center; }
+  }
+
+  /* ---- High contrast (ADR 0005): the tokens already switch; these rules add non-colour cues ----------------------- */
+  :root[data-nx-contrast="more"] :where(.dx-texteditor.dx-editor-outlined, .dx-checkbox-icon, .dx-radiobutton-icon, .dx-switch-container, .dx-button-mode-outlined) { border-width: 2px; }
+  :root[data-nx-contrast="more"] .dx-state-focused { outline-width: 3px; }
+  :root[data-nx-contrast="more"] :where(.dx-datagrid, .dx-treelist) .dx-row.dx-selection > td:first-child { box-shadow: inset 5px 0 0 var(--nx-member-accent); }
+  :root[data-nx-contrast="more"] .dx-tabs .dx-tab.dx-tab-selected { box-shadow: inset 0 -4px 0 var(--nx-member-accent); }
+  :root[data-nx-contrast="more"] .dx-tabs-vertical .dx-tab.dx-tab-selected { box-shadow: inset 5px 0 0 var(--nx-member-accent); }
+  :root[data-nx-contrast="more"] .dx-overlay-content:not(.dx-invalid-message-content):not(:where(.dx-invalid-message, .dx-fa-button, .dx-toast-wrapper) *) { border: 2px solid var(--nx-color-border-strong); }
+  :root[data-nx-contrast="more"] .dx-tag-content { box-shadow: inset 0 0 0 1px var(--nx-color-border-strong); }
+  :root[data-nx-contrast="more"] a.dx-link, :root[data-nx-contrast="more"] .dx-datagrid .dx-link { text-decoration: underline; }
+
+  /* ---- Windows contrast themes (forced colours) -------------------------------------------------------------- */
+  @media (forced-colors: active) {
+    .dx-state-focused { outline-color: Highlight; }
+    .dx-overlay-content, .dx-tag-content, .dx-button { border: 1px solid CanvasText; }
+    :where(.dx-datagrid, .dx-treelist) .dx-row.dx-selection > td, .dx-list-item-selected, .dx-treeview-item.dx-state-selected { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+    .dx-checkbox-checked .dx-checkbox-icon, .dx-switch-on-value .dx-switch-handle::before, .dx-progressbar-range, .dx-slider-range { forced-color-adjust: none; background: Highlight; }
+  }
+
+  /* ---- Reduced motion ------------------------------------------------------------------------------------- */
+  @media (prefers-reduced-motion: reduce) {
+    .dx-overlay-wrapper, .dx-overlay-content, .dx-loadpanel-content, .dx-drawer-content, .dx-drawer-panel-content, .dx-multiview-item-container, .dx-gallery-item-wrapper, .dx-switch-handle, .dx-switch-inner {
+      transition: none !important; animation: none !important;
+    }
+  }
+}

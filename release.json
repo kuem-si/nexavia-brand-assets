@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "product": "nexavia",
   "kind": "assets",
-  "version": "v1.6.0",
-  "tag": "v1.6.0",
-  "approvedBy": "docs/decisions/0016-release-v1.6.0.md",
+  "version": "v1.8.0",
+  "tag": "v1.8.0",
+  "approvedBy": "docs/decisions/0021-devextreme-26.2.3-leptonx-lite-6.0.0-release-v1.8.0.md",
   "source": {
     "repository": "kuem-si/nexavia-visual-identity",
-    "tag": "v1.6.0",
-    "commit": "362421101714ca90abcd465435f10ed63a3413a8"
+    "tag": "v1.8.0",
+    "commit": "ba8ce176230d0d4b098032c3e214f1bb1844683b"
   },
   "outputs": [
     {
       "path": "README.md",
-      "sha256": "a45a85108ee9afb0d10c007d3e3069dfeffd9f30fab32e8a0aeeebb4ea913863"
+      "sha256": "595e63d4f80060baf5829664615b1dd622b7fcaa9df305b6d7f2f655cf60d07a"
     },
     {
       "path": "app-icons/consumer/android-adaptive-background.svg",
@@ -1572,6 +1572,30 @@
       "sha256": "efd73157c3bdb1845b0b5bdae2b9336e375f132cc6bd654c630710726380edd6"
     },
     {
+      "path": "web/devextreme/26.2.3/nexavia-devextreme.css",
+      "sha256": "aa8ce6cbdd4cb92ab1cfc8b6db66e1a1d944c43e5809487177ed7c405100c63c"
+    },
+    {
+      "path": "web/devextreme/26.2.3/nexavia-dx-viz.js",
+      "sha256": "760f093e82bd7e0cf8e22139919cfbc932ece4bcfd16fb4b9860a228d0b55325"
+    },
+    {
+      "path": "web/devextreme/26.2.3/themebuilder/nexavia-enterprise-dark-hc.json",
+      "sha256": "6af709f8424ecdc2c0699f1fae5423e14e8fd112e1a7ea1032eb4e7b69f24d3a"
+    },
+    {
+      "path": "web/devextreme/26.2.3/themebuilder/nexavia-enterprise-dark.json",
+      "sha256": "251034dd2ad9341b8f557bd03ca6053b642e87f9936d44fc8b83a1a1415b8682"
+    },
+    {
+      "path": "web/devextreme/26.2.3/themebuilder/nexavia-enterprise-light-hc.json",
+      "sha256": "102936e072d3431b4031a29a82f7d55655310b603687e68cecbad29c8c656962"
+    },
+    {
+      "path": "web/devextreme/26.2.3/themebuilder/nexavia-enterprise-light.json",
+      "sha256": "630af74812f7468bde95e839265af8a503264487a5eac3bbbd5bf36d271455f5"
+    },
+    {
       "path": "web/enterprise/apple-touch-icon.png",
       "sha256": "35ded9ba1f983889dd78be7fedbf8b46f68cda32fa131057a33abfaebd633d70"
     },
@@ -1598,6 +1622,10 @@
     {
       "path": "web/enterprise/manifest.webmanifest",
       "sha256": "efd73157c3bdb1845b0b5bdae2b9336e375f132cc6bd654c630710726380edd6"
+    },
+    {
+      "path": "web/leptonx-lite/6.0.0/nexavia-leptonx-lite.css",
+      "sha256": "15c4983e4814b1d3e484c349e66e9db01d07156955fdfff672ae14139870f1dd"
     }
   ]
 }

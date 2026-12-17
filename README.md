@@ -1,6 +1,6 @@
 # Nexavia brand assets
 
-Official, approved brand assets for **Nexavia** and its applications **Nexavia Enterprise** and **Nexavia Consumer** (working name). Identity release **v1.6.0**.
+Official, approved brand assets for **Nexavia** and its applications **Nexavia Enterprise** and **Nexavia Consumer** (working name). Identity release **v1.8.0**.
 
 Start with the brand guidelines: [`guidelines/nexavia-brand-guidelines-1.6.0.pdf`](guidelines/nexavia-brand-guidelines-1.6.0.pdf) (also as offline HTML, which follows light or dark mode).
 
@@ -11,7 +11,7 @@ Start with the brand guidelines: [`guidelines/nexavia-brand-guidelines-1.6.0.pdf
 | `logo/master/` | The NEXAVIA logo and N icon as supplied: positive and negative, black and white, SVG and PNG |
 | `logo/lockups/` | Enterprise and Consumer lockups: light, dark and mono; SVG, plus PNG at 120 and 480 px height |
 | `app-icons/` | iOS (default, dark, tinted) and Android adaptive icon sources per app; `store/` has the 1024 px App Store and 512 px Google Play files |
-| `web/` | Favicons, touch icon, web manifest and a `<head>` snippet per app |
+| `web/` | Favicons, touch icon, web manifest and a `<head>` snippet per app; `devextreme/26.2.3/` and `leptonx-lite/6.0.0/` hold the Nexavia Enterprise web theme (see below) |
 | `ui/` | Map markers (light, dark) and the Android notification icon resources |
 | `tokens/` | Design tokens (including window size class breakpoints 600 / 840 / 1200): JSON, CSS custom properties, Kotlin (Compose), Swift with an Xcode colour catalogue, DevExtreme ThemeBuilder files |
 | `illustrations/` | Ten spot illustrations per app, light and dark; `web/` versions take their colours from CSS custom properties |
@@ -29,6 +29,19 @@ Start with the brand guidelines: [`guidelines/nexavia-brand-guidelines-1.6.0.pdf
 - Print files are sRGB with the vector logo and embedded fonts. The print shop converts them to its colour profile and sends a proof before printing. The sizes are common defaults; if a print shop needs different ones, ask the brand owner for files to fit its template.
 - Layouts switch at 600, 840 and 1200 px (dp on Android). Only overlays and dialogs cast a shadow, and it is the platform's own.
 - All data in screenshots, templates and samples is synthetic.
+
+## Web theme (DevExtreme 26.2.3, LeptonX Lite 6.0.0)
+
+For the Nexavia Enterprise web app (ABP with LeptonX Lite and DevExtreme). Each folder fits exactly one version; never use it with another version.
+
+| File | What it is |
+| --- | --- |
+| `web/devextreme/26.2.3/themebuilder/nexavia-enterprise-<mode>.json` | DevExtreme ThemeBuilder metadata (Generic base) for `light`, `dark`, `light-hc` and `dark-hc`. Compile it with `devextreme-themebuilder` 26.2.3, or import it into the DevExtreme ThemeBuilder. |
+| `web/devextreme/26.2.3/nexavia-devextreme.css` | The Nexavia layer (`@layer nexavia`) on top of the compiled theme. Colours come from the custom properties in `tokens/nexavia.tokens.css`. |
+| `web/devextreme/26.2.3/nexavia-dx-viz.js` | Theme and palettes for DevExtreme charts, gauges and maps (ES module, DevExtreme's public `registerTheme` / `registerPalette` API). |
+| `web/leptonx-lite/6.0.0/nexavia-leptonx-lite.css` | Maps the LeptonX Lite 6.0.0 and Bootstrap custom properties to the Nexavia tokens (`@layer shell`). |
+
+The compiled DevExtreme CSS and DevExtreme's icon font are not included: they are part of DevExtreme, which needs a DevExpress licence. Load order: `@layer shell, dx, nexavia, overrides;`, then the tokens, the compiled theme in `dx`, then `nexavia-devextreme.css`. Only Nexavia Enterprise has a DevExtreme theme so far.
 
 ## Release
 

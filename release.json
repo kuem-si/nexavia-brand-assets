@@ -8,7 +8,7 @@
   "source": {
     "repository": "kuem-si/nexavia-visual-identity",
     "tag": "v1.8.0",
-    "commit": "ba8ce176230d0d4b098032c3e214f1bb1844683b"
+    "commit": "5c3c83c0d8935d3e6ed667abdaa3427c4e13d29d"
   },
   "outputs": [
     {
@@ -1573,11 +1573,11 @@
     },
     {
       "path": "web/devextreme/26.2.3/nexavia-devextreme.css",
-      "sha256": "aa8ce6cbdd4cb92ab1cfc8b6db66e1a1d944c43e5809487177ed7c405100c63c"
+      "sha256": "fed49729fbeada39aeffceb44aafa7ea8314cbab0c2bb2967655a7717e4be3fa"
     },
     {
       "path": "web/devextreme/26.2.3/nexavia-dx-viz.js",
-      "sha256": "760f093e82bd7e0cf8e22139919cfbc932ece4bcfd16fb4b9860a228d0b55325"
+      "sha256": "90745c8a4da48fca097192884bdd709f4a3528de36db100af08f8f8b7659b8c7"
     },
     {
       "path": "web/devextreme/26.2.3/themebuilder/nexavia-enterprise-dark-hc.json",
@@ -1625,7 +1625,7 @@
     },
     {
       "path": "web/leptonx-lite/6.0.0/nexavia-leptonx-lite.css",
-      "sha256": "15c4983e4814b1d3e484c349e66e9db01d07156955fdfff672ae14139870f1dd"
+      "sha256": "450921dc01ae9753f0406d331534bb28452bb5a372ccee6e99e467daa33d7e8b"
     }
   ]
 }

@@ -2,7 +2,7 @@
    Maps LeptonX Lite custom properties (--lpx-*) and Bootstrap 5.3 properties (--bs-*) to Nexavia tokens.
    Variable names were read from the Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite 6.0.0 package (ABP 11.0, net11.0); every
    --lpx-* and --bs-* name used here exists in its side-menu bundles. Re-check on upgrade.
-   Requires dist/web/nexavia.tokens.css. Status: PROPOSED for LeptonX Lite 6.0.0 (ADR 0021); token values APPROVED (ADR 0003). */
+   Requires dist/web/nexavia.tokens.css. Status: APPROVED for LeptonX Lite 6.0.0 (ADR 0021); token values APPROVED (ADR 0003). */
 @layer shell {
   :root[data-nx-member] {
     /* LeptonX Lite brand and contextual colours */

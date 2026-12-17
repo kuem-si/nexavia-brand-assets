@@ -1,5 +1,5 @@
 // Nexavia viz theme for DevExtreme 26.2.3 SVG components (Chart, PieChart, PolarChart, Funnel, Sankey, TreeMap, VectorMap,
-// RangeSelector, Sparkline, Bullet, CircularGauge, LinearGauge, BarGauge). Status: PROPOSED (ADR 0021).
+// RangeSelector, Sparkline, Bullet, CircularGauge, LinearGauge, BarGauge). Status: APPROVED (ADR 0021).
 //
 // ThemeBuilder CSS styles only the HTML widgets; the SVG components take their colours from a registered viz theme.
 // This module is configuration only: it reads the --nx-* tokens that dist/web/nexavia.tokens.css resolved for the

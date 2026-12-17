@@ -1,4 +1,4 @@
-/* Nexavia layer for DevExtreme 26.2.3 (Generic base, ADR 0004). Status: PROPOSED (ADR 0021).
+/* Nexavia layer for DevExtreme 26.2.3 (Generic base, ADR 0004). Status: APPROVED (ADR 0021).
    Hand-written source; build-theme.mjs copies it to css/nexavia-devextreme.css.
 
    What ThemeBuilder cannot express: shape (pill controls, 16 px containers), one focus ring for every focusable widget,

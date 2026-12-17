@@ -1,0 +1,56 @@
+/* Nexavia → ABP LeptonX Lite 6.0.0 shell mapping (layer "shell" sits under dx and nexavia).
+   Maps LeptonX Lite custom properties (--lpx-*) and Bootstrap 5.3 properties (--bs-*) to Nexavia tokens.
+   Variable names were read from the Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite 6.0.0 package (ABP 11.0, net11.0); every
+   --lpx-* and --bs-* name used here exists in its side-menu bundles. Re-check on upgrade.
+   Requires dist/web/nexavia.tokens.css. Status: APPROVED for LeptonX Lite 6.0.0 (ADR 0021); token values APPROVED (ADR 0003). */
+@layer shell {
+  :root[data-nx-member] {
+    /* LeptonX Lite brand and contextual colours */
+    --lpx-brand: var(--nx-member-accent);
+    --lpx-primary: var(--nx-member-accent);
+    --lpx-secondary: var(--nx-color-text-secondary);
+    --lpx-success: var(--nx-color-status-success);
+    --lpx-warning: var(--nx-color-status-warning);
+    --lpx-danger: var(--nx-color-status-critical);
+    --lpx-info: var(--nx-color-status-info);
+    --lpx-light: var(--nx-color-surface-sunken);
+    /* Product slot: the NEXAVIA Enterprise lockup, never the tenant name (open decision 16). */
+    --lpx-logo: url("/images/nexavia/nexavia-enterprise-lockup-light.svg") /* copy dist/logo/*.svg into wwwroot/images/nexavia */;
+    --lpx-logo-icon: url("/images/nexavia/NEXAVIA-favicon-negative.svg");
+    /* Shell surfaces */
+    --lpx-content-bg: var(--nx-color-surface-canvas);
+    --lpx-card-bg: var(--nx-color-surface-raised);
+    --lpx-card-title-text-color: var(--nx-color-text-primary);
+    --lpx-content-text: var(--nx-color-text-primary);
+    --lpx-border-color: var(--nx-color-border-subtle);
+    --lpx-navbar-text-color: var(--nx-color-text-secondary);
+    --lpx-navbar-active-text-color: var(--nx-member-accent);
+
+    /* Bootstrap 5.3 (used by LeptonX Lite pages, account and ABP modules) */
+    --bs-body-font-family: var(--nx-font-family-ui);
+    --bs-body-bg: var(--nx-color-surface-canvas);
+    --bs-body-color: var(--nx-color-text-primary);
+    --bs-secondary-color: var(--nx-color-text-secondary);
+    --bs-tertiary-color: var(--nx-color-text-muted);
+    --bs-secondary-bg: var(--nx-color-surface-sunken);
+    --bs-tertiary-bg: var(--nx-color-surface-sunken);
+    --bs-border-color: var(--nx-color-border-subtle);
+    --bs-primary: var(--nx-member-accent);
+    --bs-link-color: var(--nx-member-accent);
+    --bs-link-hover-color: var(--nx-member-accent);
+    --bs-success: var(--nx-color-status-success);
+    --bs-warning: var(--nx-color-status-warning);
+    --bs-danger: var(--nx-color-status-critical);
+    --bs-info: var(--nx-color-status-info);
+    --bs-focus-ring-color: color-mix(in srgb, var(--nx-member-focus) 40%, transparent);
+    --bs-border-radius: var(--nx-radius-md);
+    --bs-border-radius-lg: var(--nx-radius-lg);
+    --bs-border-radius-pill: var(--nx-radius-pill);
+  }
+  :root[data-nx-member][data-nx-theme="dark"] { --lpx-logo: url("/images/nexavia/nexavia-enterprise-lockup-dark.svg"); }
+  .btn-primary { --bs-btn-bg: var(--nx-member-accent); --bs-btn-border-color: var(--nx-member-accent); --bs-btn-color: var(--nx-member-on-accent);
+    --bs-btn-hover-bg: color-mix(in oklch, var(--nx-member-accent) 88%, black); --bs-btn-hover-border-color: transparent; --bs-btn-hover-color: var(--nx-member-on-accent);
+    border-radius: var(--nx-component-control-radius); }
+  .card { --bs-card-bg: var(--nx-color-surface-raised); --bs-card-border-color: var(--nx-color-border-subtle); --bs-card-border-radius: var(--nx-component-card-radius); }
+  .form-control, .form-select { border-color: var(--nx-color-border-strong); }
+}

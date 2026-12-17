@@ -1,4 +1,4 @@
-a45a85108ee9afb0d10c007d3e3069dfeffd9f30fab32e8a0aeeebb4ea913863  ./README.md
+595e63d4f80060baf5829664615b1dd622b7fcaa9df305b6d7f2f655cf60d07a  ./README.md
 73245805b9c87691499a34362de8b5f8e0c0f8378695b49619cc18be4177e3b3  ./app-icons/consumer/android-adaptive-background.svg
 b60f9ec298a4e7817fed26434feb650b0cf8466b8a52a98568eb1b4625b2538b  ./app-icons/consumer/android-adaptive-foreground.svg
 b60f9ec298a4e7817fed26434feb650b0cf8466b8a52a98568eb1b4625b2538b  ./app-icons/consumer/android-monochrome.svg
@@ -388,6 +388,12 @@ e5681549683b4b5ab21df47f3e9f670933f8dd68ac97875329de17bfb10d5148  ./web/consumer
 d0c393128b8d0029b82951f51992c0239e82be8b88865d7b324f1c4988118007  ./web/consumer/icon-192.png
 0fe7c19eefe8d108f60fbf6a2b537a9c117e51c04f7f99ffa43b7621bbd35ccb  ./web/consumer/icon-512.png
 efd73157c3bdb1845b0b5bdae2b9336e375f132cc6bd654c630710726380edd6  ./web/consumer/manifest.webmanifest
+fed49729fbeada39aeffceb44aafa7ea8314cbab0c2bb2967655a7717e4be3fa  ./web/devextreme/26.2.3/nexavia-devextreme.css
+90745c8a4da48fca097192884bdd709f4a3528de36db100af08f8f8b7659b8c7  ./web/devextreme/26.2.3/nexavia-dx-viz.js
+6af709f8424ecdc2c0699f1fae5423e14e8fd112e1a7ea1032eb4e7b69f24d3a  ./web/devextreme/26.2.3/themebuilder/nexavia-enterprise-dark-hc.json
+251034dd2ad9341b8f557bd03ca6053b642e87f9936d44fc8b83a1a1415b8682  ./web/devextreme/26.2.3/themebuilder/nexavia-enterprise-dark.json
+102936e072d3431b4031a29a82f7d55655310b603687e68cecbad29c8c656962  ./web/devextreme/26.2.3/themebuilder/nexavia-enterprise-light-hc.json
+630af74812f7468bde95e839265af8a503264487a5eac3bbbd5bf36d271455f5  ./web/devextreme/26.2.3/themebuilder/nexavia-enterprise-light.json
 35ded9ba1f983889dd78be7fedbf8b46f68cda32fa131057a33abfaebd633d70  ./web/enterprise/apple-touch-icon.png
 cfa809decb3d9069c40ff90a7270e5d4f1fa0124f8a268f0beeba0bb6f60c438  ./web/enterprise/favicon.ico
 8d1d40189743183d46867ea724d1b6b868ee2c37241ac40493744ee8c585e886  ./web/enterprise/favicon.svg
@@ -395,3 +401,4 @@ cfa809decb3d9069c40ff90a7270e5d4f1fa0124f8a268f0beeba0bb6f60c438  ./web/enterpri
 8fba2dc5365f867a007777fb161dc6c6a380403979d05bc0ec32acc4756a5786  ./web/enterprise/icon-192.png
 d8938c4f02eeedd13635481c885e73fa0b87c5195adbd8d307605dfa72a84e9f  ./web/enterprise/icon-512.png
 efd73157c3bdb1845b0b5bdae2b9336e375f132cc6bd654c630710726380edd6  ./web/enterprise/manifest.webmanifest
+450921dc01ae9753f0406d331534bb28452bb5a372ccee6e99e467daa33d7e8b  ./web/leptonx-lite/6.0.0/nexavia-leptonx-lite.css

@@ -2,7 +2,8 @@
    Maps LeptonX Lite custom properties (--lpx-*) and Bootstrap 5.3 properties (--bs-*) to Nexavia tokens.
    Variable names were read from the Volo.Abp.AspNetCore.Mvc.UI.Theme.LeptonXLite 6.0.0 package (ABP 11.0, net11.0); every
    --lpx-* and --bs-* name used here exists in its side-menu bundles. Re-check on upgrade.
-   Requires dist/web/nexavia.tokens.css. Status: APPROVED for LeptonX Lite 6.0.0 (ADR 0021); token values APPROVED (ADR 0003). */
+   Requires dist/web/nexavia.tokens.css. Status: APPROVED for LeptonX Lite 6.0.0 (ADR 0021); token values APPROVED (ADR 0003); shell surfaces at the end
+   APPROVED (ADR 0022). */
 @layer shell {
   :root[data-nx-member] {
     /* LeptonX Lite brand and contextual colours */
@@ -53,4 +54,416 @@
     border-radius: var(--nx-component-control-radius); }
   .card { --bs-card-bg: var(--nx-color-surface-raised); --bs-card-border-color: var(--nx-color-border-subtle); --bs-card-border-radius: var(--nx-component-card-radius); }
   .form-control, .form-select { border-color: var(--nx-color-border-strong); }
+
+  /* ==== Shell surfaces (ADR 0022, APPROVED) =======================================================================
+     The variables above do not reach what LeptonX Lite 6.0.0 hardcodes in its own CSS (the side-menu bundles are
+     byte-identical to 5.7.1 there, ADR 0021): #161616 sidebar and frame, #f5f5f7 content, #222 menu selection, the
+     pink .btn-brand, light-only Bootstrap (cards, fields, check boxes, dropdowns, modals, tables, pagination), light
+     native scrollbars and the "Inter" font. These rules set them from the tokens, following the approved web sample
+     shell (light sidebar on the canvas, product lockup on top, accent pill for the current item, header flat on the
+     canvas). Found and checked in a real ABP 11 / LeptonX Lite 6.0.0 application (Nexavia Enterprise web app,
+     2026-12-18) in light, dark, light-hc and dark-hc. The web sample does not load LeptonX Lite's CSS, so most of these
+     rules only take effect in an ABP application. !important appears only where it replaces a vendor !important, with
+     the same selector, later in the same layer. */
+  /* Frame, sidebar, top bar and footer bar: one canvas surface, as in the approved web sample. */
+  :root[data-nx-member],
+  :root[data-nx-member] body,
+  :root[data-nx-member] .lpx-content-container,
+  :root[data-nx-member] .lpx-hr-title,
+  :root[data-nx-member] .lpx-sidebar,
+  :root[data-nx-member] .lpx-sidebar .lpx-logo-container,
+  :root[data-nx-member] .lpx-sidebar-container .lpx-sidebar .lpx-nav .lpx-nav-menu,
+  :root[data-nx-member] .lpx-topbar-container,
+  :root[data-nx-member] .lpx-topbar-container .lpx-topbar,
+  :root[data-nx-member] .lpx-footbar-container,
+  :root[data-nx-member] .lpx-footbar-container .lpx-footbar,
+  :root[data-nx-member] .lpx-login-area,
+  :root[data-nx-member] .lpx-mobile-navbar,
+  :root[data-nx-member] .user-menu-groups,
+  :root[data-nx-member] .lpx-mobile-nav-items {
+    background-color: var(--nx-color-surface-canvas);
+  }
+  :root[data-nx-member] .lpx-topbar-container .lpx-topbar,
+  :root[data-nx-member] .lpx-footbar-container .lpx-footbar {
+    border-color: var(--nx-color-border-subtle);
+  }
+  /* LeptonX draws the top and footer bars as the top and bottom of a rounded frame around a raised content panel: 1px
+     border on all sides, 1em corners at the window edges and a blurred 20px shadow. The approved web sample has no
+     frame (one canvas, header flat on it), so the pieces were left floating: a vertical border and a rounded corner
+     next to the menu and borders running into the window edges. Both bars are flat on the canvas, square, with one
+     border.subtle hairline towards the content that scrolls under them (sticky top bar, fixed footer bar). No blurred
+     shadows (ADR 0012). */
+  :root[data-nx-member] .lpx-topbar-container .lpx-topbar {
+    border-width: 0 0 1px;
+    border-radius: 0;
+  }
+  :root[data-nx-member] .lpx-footbar-container .lpx-footbar {
+    border-width: 1px 0 0;
+    border-radius: 0;
+  }
+  :root[data-nx-member] :is(.lpx-topbar-container, .lpx-footbar-container, .lpx-content-container) {
+    box-shadow: none;
+  }
+  :root[data-nx-member] .lpx-layout-login {
+    background-color: var(--nx-color-surface-canvas);
+    backdrop-filter: none;
+  }
+
+  /* Typography: the Nexavia UI font everywhere the shell sets "Inter". */
+  .modal-header, .alert-heading, .lpx-nav-menu .menu-item .menu-item-text, .lpx-topbar, .lpx-mobile-navbar, .lpx-mobile-menu {
+    font-family: var(--nx-font-family-ui);
+  }
+
+  /* Side menu */
+  :root[data-nx-member] .lpx-sidebar,
+  :root[data-nx-member] .lpx-nav,
+  :root[data-nx-member] .lpx-menu-item,
+  :root[data-nx-member] .lpx-nav-menu .lpx-menu-item-link,
+  :root[data-nx-member] .lpx-mobile-navbar .user-menu .lpx-icon {
+    color: var(--nx-color-text-secondary);
+  }
+  :root[data-nx-member] .lpx-nav-menu .lpx-menu-item-link {
+    border-radius: var(--nx-radius-pill);
+  }
+  :root[data-nx-member] .lpx-nav-menu .lpx-menu-item-link:hover,
+  :root[data-nx-member] .lpx-nav-menu .lpx-menu-item-link:hover .dd-icon,
+  :root[data-nx-member] .lpx-menu-item:hover,
+  :root[data-nx-member] .lpx-menu-item:hover .dd-icon {
+    color: var(--nx-color-text-primary);
+  }
+  :root[data-nx-member] .lpx-nav-menu .lpx-menu-item-link:hover,
+  :root[data-nx-member] .lpx-nav-menu .lpx-inner-menu-item .lpx-menu-item-link:hover,
+  :root[data-nx-member] .lpx-inner-menu-item .lpx-menu-item-link:hover {
+    background-color: var(--nx-color-surface-sunken);
+  }
+  /* An open group is not a selection: no surface, primary text. */
+  :root[data-nx-member] .lpx-nav-menu .lpx-menu-item-link.expanded {
+    color: var(--nx-color-text-primary);
+    background-color: transparent;
+  }
+  /* The current page: accent text on the raised surface with a border, so it is not shown by colour alone. */
+  :root[data-nx-member] .lpx-nav-menu .lpx-menu-item-link.selected,
+  :root[data-nx-member] .lpx-nav-menu .lpx-inner-menu-item .lpx-menu-item-link.selected,
+  :root[data-nx-member] .lpx-inner-menu-item .lpx-menu-item-link.selected,
+  :root[data-nx-member] .lpx-menu-item.selected {
+    color: var(--nx-member-accent);
+    background-color: var(--nx-color-surface-raised);
+    box-shadow: inset 0 0 0 1px var(--nx-color-border-subtle);
+    font-weight: 600;
+  }
+  :root[data-nx-member] .lpx-nav-menu .lpx-menu-item-link .lpx-menu-item-icon,
+  :root[data-nx-member] .lpx-nav-menu .lpx-menu-item-link .dd-icon {
+    color: inherit;
+  }
+  :root[data-nx-member] .lpx-nav-menu {
+    scrollbar-color: var(--nx-color-border-strong) var(--nx-color-surface-canvas);
+  }
+
+  /* Native scrollbars. layout-bundle.css hardcodes a light scrollbar (#e7e9ec thumb on a #ffffff track, plus the same
+     colours in ::-webkit-scrollbar-*) on body, pre code, .card-body, .modal-body and .form-select, in every theme. The
+     colour is inherited, so every natively scrolling element inside (text areas, the read-only tool-call text areas of
+     dxChat, code blocks) showed a white track with grey arrows, even in dark mode. Here the thumb takes the strong border
+     colour (as DevExtreme's simulated scrollbars, nexavia-devextreme.css refinement 10) on a clear track. Text
+     areas and code blocks get the slim variant: a full-width bar with arrow buttons fills a third of a three-line field.
+     Chromium and Firefox use scrollbar-color and ignore the ::-webkit-scrollbar-* rules once it is set; Safari uses those
+     rules, so they take the same tokens. */
+  :root[data-nx-member] :is(body, pre code, .lpx-demo-scrollspy, .card-body, .modal-body, .form-select) {
+    scrollbar-color: var(--nx-color-border-strong) transparent;
+  }
+  :root[data-nx-member] :is(textarea, pre) {
+    scrollbar-width: thin;
+  }
+  :root[data-nx-member] :is(body, pre code, .lpx-demo-scrollspy, .card-body, .modal-body, .form-select)::-webkit-scrollbar-thumb {
+    background-color: var(--nx-color-border-strong);
+  }
+  :root[data-nx-member] :is(body, pre code, .lpx-demo-scrollspy, .card-body, .modal-body, .form-select)::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+  :root[data-nx-member] .lpx-menu-filter,
+  :root[data-nx-member] .lpx-menu-filter .menu-filter-input {
+    background: var(--nx-color-surface-sunken);
+    color: var(--nx-color-text-primary);
+  }
+
+  /* Product slot: the lockup carries the product name ("NEXAVIA Enterprise"), so the text name is kept for assistive
+     technology only. The lockup SVG includes 0.5 H clear space, hence the negative margin (as in the web sample). */
+  :root[data-nx-member] .lpx-brand-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  :root[data-nx-member] .lpx-sidebar .lpx-brand-logo {
+    height: 40px;
+    margin: -4px 0 -4px -10px;
+    background-size: auto 40px;
+    background-position: left center;
+  }
+  /* Collapsed menu (#lpx-wrapper.hover-trigger, 72px rail): LeptonX swaps the lockup for --lpx-logo-icon (the mapping's
+     "N" mark, NEXAVIA-favicon-negative.svg). Centre it on the rail, on the same axis as the menu icons (x = 36px). */
+  :root[data-nx-member] #lpx-wrapper.hover-trigger .lpx-sidebar-container:not(:hover) .lpx-brand-logo {
+    width: 40px;
+    margin-inline-start: -4px;
+    background-size: 40px 40px;
+    background-position: center;
+  }
+  /* The hover overlay of a collapsed menu: the vendor's blurred 30px shadow and #e7e9ec ring (ADR 0012: no blurred
+     shadows; the light ring was a bright line in dark mode) become a hairline edge in border.subtle. */
+  :root[data-nx-member] .hover-trigger .lpx-sidebar-container:hover {
+    box-shadow: 1px 0 0 0 var(--nx-color-border-subtle);
+  }
+  :root[data-nx-member] .lpx-login-brand-text .lpx-brand-logo.lpx-login-logo,
+  :root[data-nx-member] .lpx-brand-logo.lpx-login-logo {
+    /* The account layout's inline style paints var(--lpx-logo-icon) here; show the lockup instead of the mark. */
+    --lpx-logo-icon: var(--lpx-logo);
+    width: min(100%, 22rem);
+    height: 4rem;
+    background-size: contain;
+    background-position: center;
+  }
+
+  /* LeptonX's own "brand" buttons use the product accent. */
+  .btn-brand {
+    --bs-btn-color: var(--nx-member-on-accent);
+    --bs-btn-bg: var(--nx-member-accent);
+    --bs-btn-border-color: var(--nx-member-accent);
+    --bs-btn-hover-color: var(--nx-member-on-accent);
+    --bs-btn-hover-bg: color-mix(in oklch, var(--nx-member-accent) 88%, black);
+    --bs-btn-hover-border-color: transparent;
+    border-radius: var(--nx-component-control-radius);
+  }
+  .btn-brand.soft, .btn-primary.soft {
+    --bs-btn-color: var(--nx-member-accent);
+    --bs-btn-bg: color-mix(in srgb, var(--nx-member-accent) 10%, transparent);
+    --bs-btn-border-color: transparent;
+    --bs-btn-hover-color: var(--nx-member-accent);
+    --bs-btn-hover-bg: color-mix(in srgb, var(--nx-member-accent) 18%, transparent);
+  }
+
+  /* Bootstrap as built into LeptonX Lite 6 is light-only: cards, fields, dropdowns and tables carry fixed greys. */
+  /* The vendor also sets .card { color: #686b6e !important }, which beat --bs-card-color: plain text in a card
+     (labels, page-built content) stayed vendor grey, 3:1 on the dark card surface. */
+  :root[data-nx-member] .card {
+    --bs-card-color: var(--nx-color-text-primary);
+    color: var(--bs-card-color) !important; /* vendor rule is !important */
+  }
+  :root[data-nx-member] .form-control,
+  :root[data-nx-member] .form-select {
+    color: var(--nx-color-text-primary);
+    background-color: var(--nx-color-surface-raised);
+  }
+  :root[data-nx-member] .form-control::placeholder {
+    color: var(--nx-color-text-muted);
+  }
+  :root[data-nx-member] .input-group-text {
+    color: var(--nx-color-text-secondary);
+    background-color: var(--nx-color-surface-sunken);
+    border-color: var(--nx-color-border-strong);
+  }
+  /* The vendor sets these with !important (pink when checked); the same specificity plus !important, later in the same
+     layer, is the only way to replace them without editing the vendor file. */
+  :root[data-nx-member] .form-check-input {
+    background-color: var(--nx-color-surface-raised);
+    border-color: var(--nx-color-border-strong) !important;
+  }
+  :root[data-nx-member] .form-check-input:checked,
+  :root[data-nx-member] .form-check-input[type=checkbox]:indeterminate {
+    background-color: var(--nx-member-accent) !important;
+    border-color: var(--nx-member-accent) !important;
+  }
+  /* Dark accents are light, so the check mark takes the dark on-accent colour (--nx-member-on-accent, dark modes). */
+  :root[data-nx-member][data-nx-theme="dark"] .form-check-input:checked[type=checkbox] {
+    --bs-form-check-bg-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%2313111F' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
+  }
+  :root[data-nx-member] .dropdown-menu {
+    --bs-dropdown-color: var(--nx-color-text-primary);
+    --bs-dropdown-bg: var(--nx-color-surface-raised);
+    --bs-dropdown-border-color: var(--nx-color-border-subtle);
+    --bs-dropdown-divider-bg: var(--nx-color-border-subtle);
+    --bs-dropdown-link-color: var(--nx-color-text-primary);
+    --bs-dropdown-link-hover-color: var(--nx-color-text-primary);
+    --bs-dropdown-link-hover-bg: var(--nx-color-surface-sunken);
+    --bs-dropdown-link-active-color: var(--nx-member-on-accent);
+    --bs-dropdown-link-active-bg: var(--nx-member-accent);
+  }
+  /* Bootstrap modals (the account layout's "Switch tenant" dialog, abp.ModalManager forms on every module page). The
+     vendor fixes them light in every theme: --bs-modal-bg #ffffff, headings #161616, a #686b6e close icon drawn as an
+     SVG background (no variable reaches its fill) at 0.5 opacity with no focus indicator, a blurred 20px shadow
+     (ADR 0012: no blurred shadows) and a #686b6e backdrop that greyed the dark page instead of dimming it. */
+  :root[data-nx-member] .modal {
+    --bs-modal-color: var(--nx-color-text-primary);
+    --bs-modal-bg: var(--nx-color-surface-raised);
+    --bs-modal-border-color: var(--nx-color-border-subtle);
+    --bs-modal-border-width: 1px;
+    --bs-modal-border-radius: var(--nx-radius-lg);
+    --bs-modal-inner-border-radius: calc(var(--nx-radius-lg) - 1px);
+    --bs-modal-box-shadow: none;
+    --bs-modal-header-border-color: var(--nx-color-border-subtle);
+    --bs-modal-footer-border-color: var(--nx-color-border-subtle);
+  }
+  :root[data-nx-member] .modal-content {
+    box-shadow: none;
+  }
+  /* Title: the type DevExtreme popup titles use (nexavia-devextreme.css: .dx-popup-title .dx-toolbar-label). */
+  :root[data-nx-member] .modal-header :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5, h6, .h6) {
+    color: var(--nx-color-text-primary);
+    font: var(--nx-type-heading);
+  }
+  /* Scrim: the identity's DevExtreme themes dim behind popups with .dx-overlay-shader, ink at 40 % in light and black
+     at 60 % in dark. There is no scrim token, so light uses text.primary (the ink) and dark repeats the DX value. */
+  :root[data-nx-member] .modal-backdrop {
+    --bs-backdrop-bg: var(--nx-color-text-primary);
+    --bs-backdrop-opacity: 0.4;
+  }
+  :root[data-nx-member][data-nx-theme="dark"] .modal-backdrop {
+    --bs-backdrop-bg: #000;
+    --bs-backdrop-opacity: 0.6;
+  }
+  /* Close button: the icon is redrawn as a mask in currentColor, so it follows the text tokens; the button keeps its
+     own outline for the identity focus ring (a mask on the button itself would clip it). Hover and pressed use the
+     editor-button chip of the DevExtreme layer (nexavia-devextreme.css refinements 13 and 21). */
+  :root[data-nx-member] .btn-close {
+    --bs-btn-close-bg: none;
+    color: var(--nx-color-text-secondary);
+    border-radius: var(--nx-radius-sm);
+    opacity: 1;
+  }
+  :root[data-nx-member] .btn-close::before {
+    content: "";
+    display: block;
+    width: 1em;
+    height: 1em;
+    background-color: currentColor;
+    mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414'/%3e%3c/svg%3e") center / 0.875em auto no-repeat;
+  }
+  /* The vendor sets opacity 0.5 and outline none on hover, focus and active (same selectors, earlier in the layer). */
+  :root[data-nx-member] .btn-close:is(:hover, :focus, :active, :not(:disabled):not(.disabled):active) {
+    color: var(--nx-color-text-primary);
+    opacity: 1;
+  }
+  :root[data-nx-member] .btn-close:hover {
+    background-color: color-mix(in srgb, var(--nx-color-text-primary) 10%, transparent);
+  }
+  :root[data-nx-member] .btn-close:active {
+    background-color: color-mix(in srgb, var(--nx-color-text-primary) 18%, transparent);
+  }
+  :root[data-nx-member] .btn-close:focus-visible {
+    outline: var(--nx-stroke-focus) solid var(--nx-member-focus);
+    outline-offset: 2px;
+  }
+  :root[data-nx-member][data-nx-contrast="more"] .btn-close:focus-visible {
+    outline-width: 3px;
+  }
+  :root[data-nx-member][data-nx-contrast="more"] .btn-close:is(:hover, :active):not(:focus-visible) {
+    box-shadow: inset 0 0 0 1px var(--nx-color-text-primary);
+  }
+  :root[data-nx-member] .btn-close:disabled {
+    opacity: 0.4;
+  }
+  /* Fields: the vendor's .form-control:focus (#e7e9ec border, box-shadow none) beat the mapping's border and left a
+     focused field with a near-invisible light border and no focus indicator. The identity ring replaces it. */
+  :root[data-nx-member] :is(.form-control, .form-select):focus {
+    border-color: var(--nx-color-border-strong);
+  }
+  :root[data-nx-member] :is(.form-control, .form-select):focus-visible {
+    outline: var(--nx-stroke-focus) solid var(--nx-member-focus);
+    outline-offset: 2px;
+  }
+  :root[data-nx-member][data-nx-contrast="more"] :is(.form-control, .form-select):focus-visible {
+    outline-width: 3px;
+  }
+
+  :root[data-nx-member] .table {
+    --bs-table-color: var(--nx-color-text-primary);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: var(--nx-color-border-subtle);
+  }
+  :root[data-nx-member] .table thead th {
+    color: var(--nx-color-text-secondary);
+  }
+  :root[data-nx-member] .table.table-striped > tbody > tr > td,
+  :root[data-nx-member] .table.table-bordered > tbody > tr > td {
+    color: var(--nx-color-text-primary) !important; /* vendor rule is !important */
+  }
+  :root[data-nx-member] {
+    --bs-code-color: var(--nx-member-accent);
+  }
+  :root[data-nx-member] .content-header-title,
+  :root[data-nx-member] .lpx-main-title {
+    color: var(--nx-color-text-primary);
+  }
+  /* Bootstrap 5.3 colours links and .text-body through the *-rgb variables (rgba(var(--bs-link-color-rgb), …)), which
+     the identity mapping does not set (it sets --bs-link-color and --bs-body-color), so links stayed Bootstrap blue
+     (#355dff: 3.4:1 on the dark surfaces) and .text-body the vendor grey. The tokens have no r, g, b triplets, so the
+     two rules are restated from the mapped colours. :where() keeps the vendor specificity, so .btn, .nav-link,
+     .dropdown-item and other classed links keep their own colours. */
+  :where(:root[data-nx-member]) a {
+    color: color-mix(in srgb, var(--bs-link-color) calc(var(--bs-link-opacity, 1) * 100%), transparent);
+  }
+  :where(:root[data-nx-member]) a:hover {
+    color: color-mix(in srgb, var(--bs-link-hover-color) calc(var(--bs-link-opacity, 1) * 100%), transparent);
+  }
+  :root[data-nx-member] .text-body {
+    color: color-mix(in srgb, var(--bs-body-color) calc(var(--bs-text-opacity, 1) * 100%), transparent) !important; /* vendor rule is !important */
+  }
+  /* Card titles are a fixed #161616 in the vendor CSS (unreadable on the dark card surface). */
+  :root[data-nx-member] .card .card-title {
+    color: var(--nx-color-text-primary);
+  }
+  /* Breadcrumb and the footer bar copyright: vendor #686b6e (and 0.8 opacity), 2.7–3.5:1 on the dark canvas. */
+  :root[data-nx-member] .lpx-breadcrumb,
+  :root[data-nx-member] .lpx-breadcrumb-item,
+  :root[data-nx-member] .lpx-breadcrumb-separator {
+    color: var(--nx-color-text-secondary);
+  }
+  :root[data-nx-member] .lpx-breadcrumb-item.active {
+    color: var(--nx-color-text-primary);
+  }
+  :root[data-nx-member] .lpx-footbar-container .lpx-footbar .lpx-footbar-copyright,
+  :root[data-nx-member] .lpx-footbar-container .lpx-footbar .lpx-footbar-copyright span,
+  :root[data-nx-member] .lpx-footbar-container .lpx-footbar .lpx-footbar-copyright a {
+    color: var(--nx-color-text-secondary);
+    opacity: 1;
+  }
+  :root[data-nx-member] .pagination {
+    --bs-pagination-color: var(--nx-color-text-secondary);
+    --bs-pagination-bg: transparent;
+    --bs-pagination-border-color: var(--nx-color-border-subtle);
+    --bs-pagination-disabled-color: var(--nx-color-text-muted);
+    --bs-pagination-disabled-bg: transparent;
+  }
+  /* Vendor rules below are !important (pink); same selectors, later in the layer. */
+  :root[data-nx-member] .pagination .page-item .page-link:hover,
+  :root[data-nx-member] .pagination .page-item .page-link:focus,
+  :root[data-nx-member] .pagination .page-item .page-link:active {
+    color: var(--nx-member-accent) !important;
+  }
+  :root[data-nx-member] .pagination .page-item.active .page-link {
+    color: var(--nx-member-on-accent) !important;
+    background-color: var(--nx-member-accent) !important;
+  }
+  :root[data-nx-member] .btn-secondary,
+  :root[data-nx-member] .btn-light {
+    --bs-btn-color: var(--nx-color-text-primary);
+    --bs-btn-bg: var(--nx-color-surface-sunken);
+    --bs-btn-border-color: var(--nx-color-border-strong);
+    --bs-btn-hover-color: var(--nx-color-text-primary);
+    --bs-btn-hover-bg: var(--nx-color-surface-raised);
+    --bs-btn-hover-border-color: var(--nx-color-border-strong);
+    --bs-btn-active-color: var(--nx-color-text-primary);
+    --bs-btn-active-bg: var(--nx-color-surface-raised);
+  }
+
+  :root[data-nx-member] .lpx-footer,
+  :root[data-nx-member] .lpx-footer a {
+    color: var(--nx-color-text-muted);
+  }
+  :root[data-nx-member] .lpx-footer {
+    border-top-color: var(--nx-color-border-subtle);
+  }
 }

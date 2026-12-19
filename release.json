@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "product": "nexavia",
   "kind": "assets",
-  "version": "v1.8.0",
-  "tag": "v1.8.0",
-  "approvedBy": "docs/decisions/0021-devextreme-26.2.3-leptonx-lite-6.0.0-release-v1.8.0.md",
+  "version": "v1.9.0",
+  "tag": "v1.9.0",
+  "approvedBy": "docs/decisions/0022-app-refinements-devextreme-leptonx-lite-release-v1.9.0.md",
   "source": {
     "repository": "kuem-si/nexavia-visual-identity",
-    "tag": "v1.8.0",
-    "commit": "5c3c83c0d8935d3e6ed667abdaa3427c4e13d29d"
+    "tag": "v1.9.0",
+    "commit": "17672594d9a135807602cbc610f160ab2332d7d3"
   },
   "outputs": [
     {
       "path": "README.md",
-      "sha256": "595e63d4f80060baf5829664615b1dd622b7fcaa9df305b6d7f2f655cf60d07a"
+      "sha256": "8cc8ef32082edb33bb372d85d586188161e39dcfa594114f12810edfeb734bfe"
     },
     {
       "path": "app-icons/consumer/android-adaptive-background.svg",
@@ -1573,11 +1573,11 @@
     },
     {
       "path": "web/devextreme/26.2.3/nexavia-devextreme.css",
-      "sha256": "fed49729fbeada39aeffceb44aafa7ea8314cbab0c2bb2967655a7717e4be3fa"
+      "sha256": "f2a369bea87fb446a2a8cc94e6b0e2abecd045b5b8a50a930a7dbc0bca68bc02"
     },
     {
       "path": "web/devextreme/26.2.3/nexavia-dx-viz.js",
-      "sha256": "90745c8a4da48fca097192884bdd709f4a3528de36db100af08f8f8b7659b8c7"
+      "sha256": "f4e13b2b01b0eaeabb7cce109d5652e9e99c9c0259938bef1c43d26b911f0c13"
     },
     {
       "path": "web/devextreme/26.2.3/themebuilder/nexavia-enterprise-dark-hc.json",
@@ -1625,7 +1625,7 @@
     },
     {
       "path": "web/leptonx-lite/6.0.0/nexavia-leptonx-lite.css",
-      "sha256": "450921dc01ae9753f0406d331534bb28452bb5a372ccee6e99e467daa33d7e8b"
+      "sha256": "5d471b6f8f63e0bb82e735a23e4a918f9e742be88b533db914af42e345e3b156"
     }
   ]
 }

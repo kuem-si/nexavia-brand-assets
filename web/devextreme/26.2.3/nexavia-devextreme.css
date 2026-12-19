@@ -1,4 +1,4 @@
-/* Nexavia layer for DevExtreme 26.2.3 (Generic base, ADR 0004). Status: APPROVED (ADR 0021).
+/* Nexavia layer for DevExtreme 26.2.3 (Generic base, ADR 0004). Status: APPROVED (ADR 0021); refinements at the end APPROVED (ADR 0022).
    Hand-written source; build-theme.mjs copies it to css/nexavia-devextreme.css.
 
    What ThemeBuilder cannot express: shape (pill controls, 16 px containers), one focus ring for every focusable widget,
@@ -131,7 +131,8 @@
   .dx-tabs-vertical .dx-tab.dx-tab-selected { box-shadow: inset 3px 0 0 var(--nx-member-accent); }
 
   /* ---- One focus ring ---------------------------------------------------------------------------------------------
-     2 px member focus colour with a 2 px offset on stand-alone controls; inset inside lists, grids and trees. */
+     2 px member focus colour with a 2 px offset on stand-alone controls; inset inside lists, grids and trees.
+     Text editors replace the ring with a focus-coloured border (refinements 4 and 6 at the end of this file). */
   :where(.dx-button, .dx-buttongroup-item, .dx-texteditor:not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid) .dx-texteditor), .dx-checkbox .dx-checkbox-icon, .dx-radiobutton .dx-radiobutton-icon, .dx-switch .dx-switch-container, .dx-slider-handle, .dx-gallery-indicator, .dx-fileuploader-button, .dx-tag-remove-button).dx-state-focused,
   .dx-checkbox.dx-state-focused .dx-checkbox-icon, .dx-radiobutton.dx-state-focused .dx-radiobutton-icon, .dx-switch.dx-state-focused .dx-switch-container, .dx-slider.dx-state-focused .dx-slider-handle,
   .dx-texteditor.dx-state-focused:not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid, .dx-scheduler) .dx-texteditor) {
@@ -181,6 +182,578 @@
   @media (prefers-reduced-motion: reduce) {
     .dx-overlay-wrapper, .dx-overlay-content, .dx-loadpanel-content, .dx-drawer-content, .dx-drawer-panel-content, .dx-multiview-item-container, .dx-gallery-item-wrapper, .dx-switch-handle, .dx-switch-inner {
       transition: none !important; animation: none !important;
+    }
+  }
+
+  /* ==== Refinements (ADR 0022, APPROVED) ===========================================================================
+     Found while the 26.2.3 theme was put into a real ABP 11 / LeptonX Lite 6.0.0 application (Nexavia Enterprise web
+     app, 2026-12-18), each checked there in light, dark, light-hc and dark-hc. They complete or correct the rules above
+     and come after them on purpose: where a comment says "the identity" it means the rules above in this file.
+     Sections 1-4: outlined editors with a label; 5: grid focus overlay; 6: one border focus for text editors (editors
+     no longer take the outside ring); 7: search boxes and the filter row; 8: underlined editors; 9: focused list and tree
+     items; 10: scrollbars; 11: opt-in rounded gauge bars (.nx-gauge-rounded); 12: Chat tool calls; 13: NumberBox spin
+     buttons; 14: DropDownButton; 15: ButtonGroup; 16: Gallery arrows; 17: Chat chips; 18: Form optional mark and Gantt
+     resources; 19: Scheduler appointments; 20: drop-down buttons and the DateRangeBox part line; 21: custom editor
+     buttons; 22: DateRangeBox labels in high contrast. Local custom properties start with --_nx- (not tokens). */
+  /* 1. The pieces follow the editor's radius: pill, text area (radius.md) or grid and picker editors (radius.sm). */
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label {
+    border-radius: inherit;
+  }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label-before {
+    border-start-start-radius: inherit;
+    border-end-start-radius: inherit;
+  }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label-after {
+    border-start-end-radius: inherit;
+    border-end-end-radius: inherit;
+  }
+
+  /* 2. Keep the border on the editor's edge; leave room for the curve before the label text. */
+  :where(.dx-texteditor.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label)):not(.dx-textarea):not(.dx-htmleditor) > .dx-texteditor-label {
+    inset-inline-start: 0;
+  }
+  :where(.dx-texteditor.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label)):not(.dx-textarea):not(.dx-htmleditor):not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid, .dx-scheduler, .dx-cardview, .dx-filemanager, .dx-gantt, .dx-timeview, .dx-colorview) *) > .dx-texteditor-label > .dx-label-before {
+    min-width: calc(var(--nx-component-control-height) / 2);
+  }
+  :where(.dx-textarea.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label)) > .dx-texteditor-label > .dx-label-before {
+    min-width: var(--nx-radius-md);
+  }
+
+  /* 3. High contrast (ADR 0005): the same 2 px border as editors without a label. */
+  :root[data-nx-contrast="more"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > :where(.dx-label-before, .dx-label-after) {
+    border-width: 2px;
+  }
+  :root[data-nx-contrast="more"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label-before {
+    border-inline-end-width: 0;
+  }
+  :root[data-nx-contrast="more"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label-after {
+    border-inline-start-width: 0;
+  }
+  :root[data-nx-contrast="more"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) > .dx-texteditor-label > .dx-label {
+    border-bottom-width: 2px;
+  }
+
+  /* 4. Focus. The label text straddles the top border, so the identity's ring (2 px outside the editor) always cut
+     through it. For these editors the notched border itself becomes the focus indicator: focus colour and focus
+     stroke (3 px in high contrast, like the ring). An invalid editor keeps its critical colour. */
+  .dx-texteditor.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused {
+    outline: none;
+  }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > :where(.dx-label-before, .dx-label-after) {
+    border-block-width: var(--nx-stroke-focus);
+  }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label-before {
+    border-inline-start-width: var(--nx-stroke-focus);
+  }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label-after {
+    border-inline-end-width: var(--nx-stroke-focus);
+  }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label {
+    border-bottom-width: var(--nx-stroke-focus);
+  }
+  :root[data-nx-contrast="more"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > :where(.dx-label-before, .dx-label-after) {
+    border-block-width: 3px;
+  }
+  :root[data-nx-contrast="more"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label-before {
+    border-inline-start-width: 3px;
+  }
+  :root[data-nx-contrast="more"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label-after {
+    border-inline-end-width: 3px;
+  }
+  :root[data-nx-contrast="more"] .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > .dx-label {
+    border-bottom-width: 3px;
+  }
+  .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused:not(.dx-invalid) > .dx-texteditor-label > :where(.dx-label-before, .dx-label, .dx-label-after) {
+    border-color: var(--nx-member-focus);
+  }
+
+  /* 4b. Floating labels (labelMode 'floating', also the Form default) rest inside an empty editor as its placeholder.
+     Section 2 starts the label text after the pill's curve (half the control height), 3 px right of where the
+     identity starts typed text (14 px), so the text jumped on focus.
+     At rest only the label text is moved back to the text's start; the border pieces stay where they are (moving the
+     piece pushed its straight edges into the curve). DevExtreme clips the text to its piece (clip-path, 1 px in from
+     each side), so at rest the clip is opened on the start side by the same amount. Text and clip move with
+     DevExtreme's label timing, so the label slides up and right into the notch in one motion. --_nx-label-rest is a
+     local length, not a token. */
+  :where(.dx-texteditor.dx-editor-outlined.dx-texteditor-with-floating-label):not(.dx-textarea, .dx-htmleditor, .dx-tagbox, .dx-colorbox):not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid, .dx-scheduler, .dx-cardview, .dx-filemanager, .dx-gantt, .dx-timeview, .dx-colorview) *) > .dx-texteditor-label > .dx-label {
+    --_nx-label-rest: calc(14px - var(--nx-component-control-height) / 2);
+    transition: clip-path .2s cubic-bezier(0, 0, .2, 1);
+  }
+  /* The curve piece is 1 px wider in high contrast (2 px border). */
+  :root[data-nx-contrast="more"] :where(.dx-texteditor.dx-editor-outlined.dx-texteditor-with-floating-label):not(.dx-textarea, .dx-htmleditor, .dx-tagbox, .dx-colorbox):not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid, .dx-scheduler, .dx-cardview, .dx-filemanager, .dx-gantt, .dx-timeview, .dx-colorview) *) > .dx-texteditor-label > .dx-label {
+    --_nx-label-rest: calc(13px - var(--nx-component-control-height) / 2);
+  }
+  :where(.dx-texteditor.dx-editor-outlined.dx-texteditor-with-floating-label.dx-texteditor-empty):not(.dx-state-focused, .dx-dropdowneditor-active):not(.dx-textarea, .dx-htmleditor, .dx-tagbox, .dx-colorbox):not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid, .dx-scheduler, .dx-cardview, .dx-filemanager, .dx-gantt, .dx-timeview, .dx-colorview) *) > .dx-texteditor-label > .dx-label {
+    clip-path: inset(-12px 1px -1px var(--_nx-label-rest));
+  }
+  :where(.dx-texteditor.dx-editor-outlined.dx-texteditor-with-floating-label.dx-texteditor-empty):not(.dx-state-focused, .dx-dropdowneditor-active):not(.dx-textarea, .dx-htmleditor, .dx-tagbox, .dx-colorbox):not(:where(.dx-datagrid, .dx-treelist, .dx-pivotgrid, .dx-scheduler, .dx-cardview, .dx-filemanager, .dx-gantt, .dx-timeview, .dx-colorview) *) > .dx-texteditor-label > .dx-label > span {
+    transform: translate(var(--_nx-label-rest), 0);
+  }
+  /* High contrast: a resting floating label closes the top border with its own 1 px edge; 2 px like the rest. */
+  :root[data-nx-contrast="more"] .dx-editor-outlined.dx-texteditor-with-floating-label.dx-texteditor-empty:not(.dx-state-focused, .dx-dropdowneditor-active) > .dx-texteditor-label > .dx-label {
+    border-top-width: 2px;
+  }
+
+  /* Windows contrast themes: the system focus colour, as the identity does for its ring. */
+  @media (forced-colors: active) {
+    .dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label).dx-state-focused > .dx-texteditor-label > :where(.dx-label-before, .dx-label, .dx-label-after) {
+      border-color: Highlight;
+    }
+  }
+
+  /* 5. Grid cells: filter row, cell editing and keyboard navigation. DataGrid and TreeList show focus with a separate
+     focus overlay element that the identity layer never styles, so it kept ThemeBuilder's square 2 px box drawn on the
+     cell edge, over the grid lines of both neighbours. The identity's rule is "inset inside lists, grids and trees":
+     the box border goes transparent (DevExtreme sizes the overlay with it, so it stays) and the ring is drawn just inside
+     it with the cell editor's radius, leaving a 2 px gap to the grid lines. 3 px in high contrast, like the ring. */
+  :is(.dx-datagrid-focus-overlay, .dx-treelist-focus-overlay) {
+    border-color: transparent;
+    border-radius: calc(var(--nx-radius-sm) + 2px);
+    box-shadow: inset 0 0 0 var(--nx-stroke-focus) var(--nx-member-focus);
+  }
+  :root[data-nx-contrast="more"] :is(.dx-datagrid-focus-overlay, .dx-treelist-focus-overlay) {
+    box-shadow: inset 0 0 0 3px var(--nx-member-focus);
+  }
+  /* Cell editors are square cells (radius.sm), as the identity intends; its pill rule is more specific than its grid
+     rule, so they came out as 18 px pills inside square cells. */
+  :where(.dx-datagrid, .dx-treelist) .dx-editor-cell .dx-texteditor {
+    border-radius: var(--nx-radius-sm);
+  }
+
+  /* 6. One focus style for every outlined and filled text editor, the same as the labelled ones (section 4): the
+     editor's own border turns into the focus colour at focus-stroke width (the second pixel is an inset shadow, so
+     nothing moves), and there is no outside ring. The identity ring drew a second line 2 px outside the focused border
+     (two concentric lines on pills, doubled on filled editors), and its grid exclusion left stand-alone editors inside
+     grids (toolbar search, pager) with a 1 px colour change only. Cell editors keep the grid focus overlay (section 5);
+     invalid editors keep their critical border. Buttons, check boxes and other controls keep the ring.
+     Since 2026-12-18 this also covers filled editors with a label and the outlined DateRangeBox: the first version left
+     out every labelled editor for section 4, but section 4 only handles outlined editors whose border is drawn by the
+     label pieces. A filled editor with a label (and the DateRangeBox, which draws a real border) kept the identity ring
+     2 px outside its 1 px focus-coloured border, a double ring, and the DateRangeBox border stayed 1 px. The two date
+     boxes inside a DateRangeBox take no focus style of their own: in the filled range box the focused half drew a
+     second pill ring inside the editor. Section 20's line under the focused half shows which date is edited. */
+  .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused:not(.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label):not(.dx-daterangebox)):not(.dx-daterangebox .dx-datebox) {
+    outline: none;
+  }
+  .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused:not(.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label):not(.dx-daterangebox)):not(.dx-daterangebox .dx-datebox):not(.dx-invalid):not(:where(.dx-editor-cell, .dx-datagrid-filter-row, .dx-treelist-filter-row) *) {
+    border-color: var(--nx-member-focus);
+    box-shadow: inset 0 0 0 calc(var(--nx-stroke-focus) - 1px) var(--nx-member-focus);
+  }
+  .dx-daterangebox .dx-datebox.dx-state-focused {
+    outline: none;
+  }
+  /* High contrast: the editor border is already 2 px, so one more inset pixel gives the 3 px of the high-contrast ring. */
+  :root[data-nx-contrast="more"] .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused:not(.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label):not(.dx-daterangebox)):not(.dx-daterangebox .dx-datebox):not(.dx-invalid):not(:where(.dx-editor-cell, .dx-datagrid-filter-row, .dx-treelist-filter-row) *) {
+    box-shadow: inset 0 0 0 1px var(--nx-member-focus);
+  }
+
+  /* 7. Search boxes: the identity pill rule sets the input's start padding to 14 px and out-specifies DevExtreme's
+     34 px search padding, while the placeholder keeps its own 34 px. So the placeholder sat right of the magnifier,
+     but typed text and the blinking caret started under it. Input and placeholder share one indent again. */
+  .dx-texteditor.dx-searchbox:is(.dx-editor-outlined, .dx-editor-filled) .dx-texteditor-input-container .dx-texteditor-input,
+  .dx-texteditor.dx-searchbox:is(.dx-editor-outlined, .dx-editor-filled) .dx-texteditor-input-container .dx-placeholder::before {
+    padding-inline-start: 38px;
+  }
+  .dx-texteditor.dx-searchbox:is(.dx-editor-outlined, .dx-editor-filled) .dx-icon-search {
+    margin-inline-start: 4px;
+  }
+  /* The same in the DataGrid/TreeList filter row: the filter-operation menu (magnifier for "contains", = for
+     "equals" and so on) sits over the start of the cell editor, and DevExtreme indents input and placeholder by 32 px
+     (padding-left, padding-right in RTL). The identity's 14 px won for the input only, so typed text and the caret
+     ran under the menu icon (the identity rule is more specific, hence the longer selector). Logical padding, so RTL
+     is covered too. */
+  :is(.dx-datagrid-filter-row, .dx-treelist-filter-row) .dx-editor-cell .dx-editor-with-menu .dx-texteditor .dx-texteditor-input-container .dx-texteditor-input,
+  :is(.dx-datagrid-filter-row, .dx-treelist-filter-row) .dx-editor-cell .dx-editor-with-menu .dx-texteditor .dx-texteditor-input-container .dx-placeholder::before {
+    padding-inline-start: 32px;
+  }
+
+  /* 8. Underlined editors have no shape for a ring to follow: the identity's outline drew a rectangle around the field.
+     Their own focus indicator is the underline, made focus-stroke thick (the extra pixel is a shadow, so nothing moves). */
+  .dx-texteditor.dx-editor-underlined.dx-state-focused {
+    outline: none;
+  }
+  .dx-texteditor.dx-editor-underlined.dx-state-focused:not(.dx-invalid) {
+    border-bottom-color: var(--nx-member-focus);
+    box-shadow: 0 calc(var(--nx-stroke-focus) - 1px) 0 var(--nx-member-focus);
+  }
+  :root[data-nx-contrast="more"] .dx-texteditor.dx-editor-underlined.dx-state-focused:not(.dx-invalid) {
+    box-shadow: 0 2px 0 var(--nx-member-focus);
+  }
+
+  /* 9. Focused list and tree items (header filter, lookups, drop-down lists, column chooser, TreeView and the
+     FileManager folder tree): the identity ring is drawn at the item's square edge, the full width of the list, so it
+     ran under the scrollbar. It is pulled 3 px further in and follows the small radius, as the grid cell ring does.
+     Tree items were missed until 2026-12-18: the theme also sets border-radius: 0 on the focused tree item, so a
+     TreeView or folder tree showed a square ring and a square focus fill next to the rounded list rings. */
+  :is(.dx-state-focused, :focus-within) > * .dx-list-item.dx-state-focused,
+  :is(.dx-state-focused, :focus-within) .dx-treeview-node.dx-state-focused > .dx-treeview-item {
+    outline-offset: -3px;
+    border-radius: var(--nx-radius-sm);
+  }
+  /* High contrast widens focus rings to 3 px on the element with .dx-state-focused. In a tree that class is on the node
+     and the ring on its item, so tree rings stayed 2 px while list rings were 3 px. */
+  :root[data-nx-contrast="more"] :is(.dx-state-focused, :focus-within) .dx-treeview-node.dx-state-focused > .dx-treeview-item {
+    outline-width: 3px;
+  }
+  /* DevExtreme's scrollbar floats over the list, so the thumb covered the focus ring, the reorder handles, the group
+     header fill and the item separators; in a TreeView or folder tree it covered the ring and the FileManager's item
+     menu button. While a list scrolls, its items stop short of the scrollbar (10 px, its width
+     in section 10), in pop-ups and drop-downs as on the page. DevExtreme hides the scrollbar with an inline
+     display: none when nothing overflows; a list that fits keeps its full width. */
+  .dx-list:has(> .dx-scrollable-wrapper > .dx-scrollable-container > .dx-scrollbar-vertical:not([style*="display: none"])) > .dx-scrollable-wrapper > .dx-scrollable-container > .dx-scrollable-content,
+  .dx-treeview > .dx-scrollable:has(> .dx-scrollable-wrapper > .dx-scrollable-container > .dx-scrollbar-vertical:not([style*="display: none"])) > .dx-scrollable-wrapper > .dx-scrollable-container > .dx-scrollable-content {
+    padding-inline-end: 10px;
+  }
+
+  /* 10. Scrollbars (simulated DevExtreme scrollbars in lists, grids, drop-downs and popups): ThemeBuilder draws an 8 px
+     square grey thumb that widens to 15 px with a tinted track on hover. A slim pill thumb in the strong border colour
+     (4 px, 6 px while hovered or dragged) on a clear track. */
+  .dx-scrollable-scroll-content {
+    border-radius: var(--nx-radius-pill);
+    background-color: var(--nx-color-border-strong);
+  }
+  .dx-scrollbar-vertical .dx-scrollable-scroll {
+    width: 10px;
+    padding: 3px;
+  }
+  .dx-scrollbar-horizontal .dx-scrollable-scroll {
+    height: 10px;
+    padding: 3px;
+  }
+  .dx-scrollbar-vertical.dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover),
+  .dx-scrollbar-vertical.dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover) .dx-scrollable-scroll {
+    width: 12px;
+  }
+  .dx-scrollbar-horizontal.dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover),
+  .dx-scrollbar-horizontal.dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover) .dx-scrollable-scroll {
+    height: 12px;
+  }
+  .dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover) {
+    background-color: transparent;
+  }
+  .dx-scrollbar-hoverable:is(.dx-scrollable-scrollbar-active, .dx-state-hover) .dx-scrollable-scroll-content {
+    background-color: var(--nx-color-text-muted);
+  }
+
+  /* 11. Rounded gauge bars (opt-in: .nx-gauge-rounded on the gauge's host element). DevExtreme draws a rangeBar value
+     indicator as filled shapes with square ends and white "space" gaps between value and track. Here the value bar and
+     the track are also stroked in their own colour with round joins: a 2 px bar with a 14 px round stroke reads as a
+     16 px bar with fully round ends (radial and progress bars as in current chart libraries), and the gaps go. Colours
+     only from tokens: the value takes the member data colour (override with --nx-gauge-value), the track the sunken
+     surface. Set valueIndicator.size to about 2 on these gauges; the stroke adds the thickness. */
+  .nx-gauge-rounded :is(.dxg-main-bar, .dxg-back-bar) {
+    stroke-width: var(--nx-gauge-bar-round, 14px);
+    stroke-linejoin: round;
+  }
+  .nx-gauge-rounded .dxg-main-bar {
+    fill: var(--nx-gauge-value, var(--nx-member-data-series01));
+    stroke: var(--nx-gauge-value, var(--nx-member-data-series01));
+  }
+  .nx-gauge-rounded .dxg-back-bar {
+    fill: var(--nx-color-surface-sunken);
+    stroke: var(--nx-color-surface-sunken);
+  }
+  .nx-gauge-rounded .dxg-space-bar {
+    display: none;
+  }
+  @media (forced-colors: active) {
+    .nx-gauge-rounded .dxg-main-bar {
+      fill: Highlight;
+      stroke: Highlight;
+    }
+    .nx-gauge-rounded .dxg-back-bar {
+      fill: Canvas;
+      stroke: CanvasText;
+      stroke-width: 1px;
+    }
+  }
+
+  /* 12. Chat tool calls (new in DevExtreme 26.2). The identity theme compiles the tool-call title and its chevron to a
+     fixed #707070, 4.06:1 on the sunken message bubble in light; take the secondary text token instead. */
+  .dx-chat-tool-call-view .dx-accordion-item-title,
+  .dx-chat-tool-call-view .dx-accordion-item-title::before {
+    color: var(--nx-color-text-secondary);
+  }
+
+  /* 13. NumberBox spin buttons. ThemeBuilder fills each half of the 34 px spin column edge to edge and, on hover, rings
+     it with a square 1 px focus-coloured box (pressed: a square fill). The column is clipped to 8 px corners, but the
+     editor is an 18 px pill, so the box crossed the editor border and ran over its curve, and the focus colour read as
+     a second focus ring. Here each half is a rounded chip inset from the editor edge (clear of the curve), tinted from
+     the primary text colour on hover and pressed, with no ring. High contrast outlines the chip as well. */
+  .dx-numberbox-spin-up.dx-numberbox-spin-button {
+    padding: 4px 10px 1px 2px;
+  }
+  .dx-numberbox-spin-down.dx-numberbox-spin-button {
+    padding: 1px 10px 4px 2px;
+  }
+  .dx-rtl :is(.dx-numberbox-spin-up, .dx-numberbox-spin-down).dx-numberbox-spin-button {
+    padding-inline: 2px 10px;
+  }
+  .dx-numberbox-spin-button :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) {
+    position: relative;
+    border-radius: var(--nx-radius-sm);
+    color: var(--nx-color-text-secondary);
+  }
+  .dx-numberbox-spin-button.dx-state-hover :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) {
+    box-shadow: none;
+    background-color: color-mix(in srgb, var(--nx-color-text-primary) 10%, transparent);
+    color: var(--nx-color-text-primary);
+  }
+  .dx-numberbox-spin-button.dx-state-active :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) {
+    background-color: color-mix(in srgb, var(--nx-color-text-primary) 18%, transparent);
+    color: var(--nx-color-text-primary);
+  }
+  :root[data-nx-contrast="more"] .dx-numberbox-spin-button:is(.dx-state-hover, .dx-state-active) :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) {
+    box-shadow: inset 0 0 0 1px var(--nx-color-text-primary);
+  }
+
+  /* 14. DropDownButton. The identity rings the focused button-group item, but in a DropDownButton that item is one
+     segment of a single pill: opening the menu leaves focus on the narrow arrow segment, and its half-pill ring (2 px
+     outside a 19 px wide shape) became a lopsided "D" that doubled the divider line and ran into the menu below. The
+     ring goes round the whole pill instead, the focused segment of a split button is tinted, and while the menu is open
+     there is no ring (the open segment stays tinted; keyboard focus is then on the menu items). */
+  .dx-dropdownbutton .dx-buttongroup-item.dx-state-focused {
+    outline: none;
+  }
+  .dx-dropdownbutton .dx-buttongroup.dx-state-focused {
+    outline: var(--nx-stroke-focus) solid var(--nx-member-focus);
+    outline-offset: 2px;
+  }
+  .dx-dropdownbutton:has([aria-expanded="true"]) .dx-buttongroup.dx-state-focused {
+    outline: none;
+  }
+  /* Both segments of a split button carry aria-expanded, so the open tint goes on the arrow only. */
+  .dx-dropdownbutton .dx-buttongroup.dx-state-focused .dx-dropdownbutton-toggle.dx-state-focused,
+  .dx-dropdownbutton .dx-buttongroup.dx-state-focused:has(.dx-dropdownbutton-toggle) .dx-dropdownbutton-action.dx-state-focused,
+  .dx-dropdownbutton .dx-dropdownbutton-toggle[aria-expanded="true"],
+  .dx-dropdownbutton .dx-buttongroup-item:only-child[aria-expanded="true"] {
+    background-color: color-mix(in srgb, var(--nx-member-accent) 14%, transparent);
+  }
+  /* High contrast: the identity's 2 px outlined-button border also restores the start border that DevExtreme removes
+     from every button-group segment but the first, so dividers (DropDownButton, ButtonGroup) were 4 px. */
+  :root[data-nx-contrast="more"] .dx-buttongroup-item.dx-button-mode-outlined:not(.dx-buttongroup-first-item, .dx-chat-suggestions *) {
+    border-inline-start-width: 0;
+  }
+  /* The menu is as wide as its button, and the identity's 20 px dialog padding (.dx-popup-content) also reaches it and
+     the list drop-downs of SelectBox and TagBox, where DevExtreme sets 1 px. With the item padding and the scrollbar
+     lane (section 9) a 109 px menu had 57 px left for text ("Save and close" became "Sav…"). DevExtreme's padding is
+     restored, a DropDownButton menu is at least 10 rem wide (wider buttons keep their width; the menu grows from the
+     button's start edge), and an item longer than that wraps instead of being cut off. (dropDownOptions.width 'auto'
+     does not size the menu to its items, and min-width: max-content measures DevExtreme's 1,000,000 px scroll
+     content.) */
+  .dx-popup-content.dx-dropdownbutton-content,
+  .dx-dropdowneditor-overlay .dx-popup-content:has(> .dx-list) {
+    padding-inline: 1px;
+  }
+  .dx-dropdownbutton-popup-wrapper > .dx-overlay-content {
+    min-width: 10rem;
+  }
+  .dx-dropdownbutton-popup-wrapper .dx-list-item-content {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  /* 15. ButtonGroup. The identity rings the focused segment 2 px outside its edge, but a segment is only part of the
+     group's pill: a middle segment (square) got a square box that crossed its neighbours and the pill border, an end
+     segment a half-pill ring that doubled the divider. The ring is drawn inside the segment instead (the identity's
+     "inset inside" rule), so it follows the pill curve on the end segments and stays within the dividers. One ring
+     round the whole pill (as in a DropDownButton, section 14) would leave only a tint to mark the segment, and here a
+     tint already means "selected". */
+  .dx-buttongroup:not(.dx-dropdownbutton .dx-buttongroup) .dx-buttongroup-item.dx-state-focused {
+    outline-offset: calc(-2px - var(--nx-stroke-focus));
+  }
+  :root[data-nx-contrast="more"] .dx-buttongroup:not(.dx-dropdownbutton .dx-buttongroup) .dx-buttongroup-item.dx-state-focused {
+    outline-width: 3px;
+    outline-offset: -5px;
+  }
+
+  /* 16. Gallery navigation arrows. The identity sets the UI font on every .dx-widget (layer nexavia), and the Gallery's
+     prev/next buttons are .dx-widget elements whose arrow glyph comes from the DXIcons font set on the button itself
+     (layer dx). The later layer wins whatever the specificity, so the arrow (a private-use character) was drawn in
+     Schibsted Grotesk and showed as an empty box. The icon font goes back on the button only. */
+  .dx-gallery :is(.dx-gallery-nav-button-prev, .dx-gallery-nav-button-next).dx-widget {
+    font: 14px/1 DXIcons;
+  }
+
+  /* 17. Chat suggestions (26.2). They are a ButtonGroup whose items stand apart as separate chips, but the identity's
+     segment radii (pill outside, square inside) still applied, so the first chip lost its right curve and the last its
+     left one. Each chip is a whole pill instead. The theme also gives each chip, and each attachment in a message, a
+     blurred drop shadow; the identity keeps blurred shadows on overlays only (ADR 0012), so they are removed and the
+     attachment gets a subtle border instead. */
+  .dx-chat-suggestions .dx-buttongroup-item.dx-button:is(.dx-button-mode-contained, .dx-button-mode-outlined, .dx-button-mode-text) {
+    border-radius: var(--nx-radius-pill);
+    box-shadow: none;
+  }
+  .dx-chat .dx-chat-file {
+    box-shadow: none;
+    border: 1px solid var(--nx-color-border-subtle);
+  }
+  :root[data-nx-contrast="more"] .dx-chat .dx-chat-file {
+    border-color: var(--nx-color-border-strong);
+  }
+
+  /* 18. Two theme colours the identity never maps, found by an axe run over the whole gallery. The Form "optional"
+     mark is a fixed tint of the accent (3.95:1 on the light surface, about 2.5:1 on the dark one); it takes the
+     secondary text colour. Gantt resource labels are white on a fixed #999 (2.84:1); they take a neutral chip. */
+  .dx-field-item-optional-mark {
+    color: var(--nx-color-text-secondary);
+  }
+  .dx-gantt .dx-gantt-taskRes {
+    color: var(--nx-color-text-primary);
+    background-color: var(--nx-color-surface-sunken);
+  }
+  :root[data-nx-contrast="more"] .dx-gantt .dx-gantt-taskRes {
+    box-shadow: inset 0 0 0 1px var(--nx-color-border-strong);
+  }
+
+  /* 19. Scheduler appointments. The identity gives them no shape, so they keep DevExtreme's square corners. Appointments
+     are content blocks inside a data widget, so they take the same radius.sm (8 px) the identity gives editors inside
+     grids and pickers; CSS limits the radius to half the box, so a short appointment becomes a pill. All views (day,
+     week, month, timeline, agenda, all-day panel) and the drag copy share the class. Colours stay the resource colours
+     and the theme's accent top line; there is no shadow. */
+  .dx-scheduler-appointment {
+    border-radius: var(--nx-radius-sm);
+  }
+
+  /* 20. Drop-down buttons and the DateRangeBox part line. ThemeBuilder draws the drop-down button (DateBox, DateRangeBox,
+     SelectBox, DropDownBox, ColorBox) as a full-height 32 px chip with 7 px corners, filled whenever the pointer is
+     anywhere over the editor. Inside the 18 px pill its corners ran over the editor's curve (in the DateRangeBox it hid
+     the end of the border), and it appeared without the button itself being hovered: the NumberBox fault of section 13.
+     The same chip as the spin buttons now: inset from the editor edge, radius.sm, tinted from the primary text colour
+     only while the button itself is hovered (10 %) or pressed or open (18 %), outlined in high contrast. DevExtreme
+     marks only the editor as hovered (the button never gets .dx-state-hover), so the button uses :hover. Grid filter
+     row and cell editors take the same chip: they first kept ThemeBuilder's full-height chip, which lit up whenever
+     the pointer was over the cell. */
+  .dx-dropdowneditor-button {
+    padding-block: 4px;
+    padding-inline: 2px 6px;
+  }
+  .dx-dropdowneditor .dx-dropdowneditor-icon {
+    width: 26px;
+    border-color: transparent;
+    border-radius: var(--nx-radius-sm);
+    background-color: transparent;
+    color: var(--nx-color-text-secondary);
+  }
+  .dx-dropdowneditor-button:is(:hover, .dx-state-hover) .dx-dropdowneditor-icon {
+    background-color: color-mix(in srgb, var(--nx-color-text-primary) 10%, transparent);
+    color: var(--nx-color-text-primary);
+  }
+  :is(.dx-dropdowneditor-button:active, .dx-dropdowneditor-button.dx-state-active, .dx-dropdowneditor-active .dx-dropdowneditor-button) .dx-dropdowneditor-icon {
+    background-color: color-mix(in srgb, var(--nx-color-text-primary) 18%, transparent);
+    color: var(--nx-color-text-primary);
+    opacity: 1;
+  }
+  :root[data-nx-contrast="more"] :is(.dx-dropdowneditor-button:hover, .dx-dropdowneditor-button:active, .dx-dropdowneditor-button.dx-state-active, .dx-dropdowneditor-active .dx-dropdowneditor-button) .dx-dropdowneditor-icon {
+    box-shadow: inset 0 0 0 1px var(--nx-color-text-primary);
+  }
+  /* DateRangeBox: each half draws a 1 px line at its bottom, 9 px in from its edges, on hover (border colour) and focus
+     (focus colour). The hover line duplicated the hover border of the whole editor and ran out through the curve. Hover
+     now changes only the editor border, as on every other editor. The focus line stays, because it tells which date is
+     being edited, but as a focus-stroke pill in the focus colour, 18 px in from the edges and 3 px above the border, so
+     it stays inside the curve. Underlined range boxes keep DevExtreme's full-width line. */
+  .dx-daterangebox .dx-datebox:is(.dx-editor-outlined, .dx-editor-filled)::before {
+    width: calc(100% - 36px);
+    height: var(--nx-stroke-focus);
+    margin: 0 18px;
+    bottom: 3px;
+    border: 0;
+    border-radius: var(--nx-radius-pill);
+    background-color: transparent;
+  }
+  .dx-daterangebox .dx-datebox:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused::before {
+    background-color: var(--nx-member-focus);
+  }
+  .dx-daterangebox :is(.dx-datebox.dx-invalid, .dx-invalid .dx-datebox):is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused::before {
+    background-color: var(--nx-color-status-critical);
+  }
+  :root[data-nx-contrast="more"] .dx-daterangebox .dx-datebox:is(.dx-editor-outlined, .dx-editor-filled)::before {
+    height: 3px;
+  }
+
+  /* 22. DateRangeBox labels in high contrast. The DateRangeBox draws a real border, and hides it behind each label
+     with a 3 px strip in the surface colour, centred on a 1 px border line. In high contrast the border is 2 px (3 px
+     focused, with section 6's inset line), so the strip started half a pixel too low and a line of the border ran
+     through "Start date" and "End date". The strip is now sized from the border width (--_nx-drb-border, a local
+     length, not a token) and covers the border and the focus line; the label text stays above it. */
+  .dx-daterangebox.dx-editor-outlined {
+    --_nx-drb-border: 1px;
+  }
+  :root[data-nx-contrast="more"] .dx-daterangebox.dx-editor-outlined {
+    --_nx-drb-border: 2px;
+  }
+  .dx-daterangebox.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) .dx-label::before {
+    top: calc(-1 * var(--_nx-drb-border) - .5px);
+    height: calc(var(--_nx-drb-border) + 2px);
+  }
+  .dx-daterangebox.dx-editor-outlined:is(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) .dx-label > span {
+    position: relative;
+  }
+
+  /* 21. Custom editor buttons (the buttons option: a password eye, a unit or action button inside a TextBox, NumberBox,
+     DateBox and so on). DevExtreme makes them 32 px circles flush with the editor's end. Clicked or reached with Tab,
+     they took the identity's focus ring 2 px outside the button: the editor clips it, so it showed as a cut-off arc
+     running through the editor border. Their hover and pressed tints are the surface colour at 4 to 24 % opacity,
+     invisible on that surface, so the broken ring was the only feedback. They are now the chip of sections 13 and 20:
+     26 px, radius.sm, inset from the editor edge, tinted from the primary text colour on hover (10 %) and pressed
+     (18 %), with the focus ring drawn inside the chip (the identity's "inset inside" rule), in grid cells too. */
+  .dx-texteditor-buttons-container > .dx-button:not(.dx-dropdowneditor-button) {
+    width: 26px;
+    min-width: 26px;
+    height: 26px;
+    margin: 4px 3px;
+    border-color: transparent;
+    border-radius: var(--nx-radius-sm);
+    background-color: transparent;
+    color: var(--nx-color-text-secondary);
+  }
+  .dx-texteditor-buttons-container > .dx-button:not(.dx-dropdowneditor-button) .dx-button-content {
+    padding: 3px;
+  }
+  .dx-texteditor-buttons-container > .dx-button:not(.dx-dropdowneditor-button) .dx-icon {
+    color: inherit;
+  }
+  .dx-texteditor-buttons-container > .dx-button.dx-state-hover:not(.dx-dropdowneditor-button) {
+    background-color: color-mix(in srgb, var(--nx-color-text-primary) 10%, transparent);
+    color: var(--nx-color-text-primary);
+  }
+  .dx-texteditor-buttons-container > .dx-button.dx-state-active:not(.dx-dropdowneditor-button) {
+    background-color: color-mix(in srgb, var(--nx-color-text-primary) 18%, transparent);
+    color: var(--nx-color-text-primary);
+  }
+  .dx-texteditor-buttons-container > .dx-button.dx-state-focused:not(.dx-dropdowneditor-button) {
+    outline-offset: -2px;
+    color: var(--nx-color-text-primary);
+  }
+  :root[data-nx-contrast="more"] .dx-texteditor-buttons-container > .dx-button:is(.dx-state-hover, .dx-state-active):not(.dx-state-focused):not(.dx-dropdowneditor-button) {
+    box-shadow: inset 0 0 0 1px var(--nx-color-text-primary);
+  }
+
+  /* Forced colours drop box shadows: the overlay goes back to a Highlight border, the underline to a thick border. */
+  @media (forced-colors: active) {
+    :is(.dx-datagrid-focus-overlay, .dx-treelist-focus-overlay) {
+      border-color: Highlight;
+    }
+    .dx-texteditor.dx-editor-underlined.dx-state-focused {
+      border-bottom: 3px solid Highlight;
+    }
+    .dx-texteditor:is(.dx-editor-outlined, .dx-editor-filled).dx-state-focused:not(.dx-texteditor-with-label, .dx-texteditor-with-floating-label) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    .dx-scrollable-scroll-content {
+      background-color: CanvasText;
+    }
+    .dx-numberbox-spin-button:is(.dx-state-hover, .dx-state-active) :is(.dx-numberbox-spin-up-icon, .dx-numberbox-spin-down-icon) {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+    :is(.dx-dropdowneditor-button:hover, .dx-dropdowneditor-button:active, .dx-dropdowneditor-button.dx-state-active, .dx-dropdowneditor-active .dx-dropdowneditor-button) .dx-dropdowneditor-icon {
+      outline: 1px solid Highlight;
+      outline-offset: -1px;
+    }
+    .dx-daterangebox .dx-datebox.dx-state-focused::before {
+      background-color: Highlight;
     }
   }
 }

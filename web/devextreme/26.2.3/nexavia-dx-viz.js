@@ -1,5 +1,6 @@
 // Nexavia viz theme for DevExtreme 26.2.3 SVG components (Chart, PieChart, PolarChart, Funnel, Sankey, TreeMap, VectorMap,
-// RangeSelector, Sparkline, Bullet, CircularGauge, LinearGauge, BarGauge). Status: APPROVED (ADR 0021).
+// RangeSelector, Sparkline, Bullet, CircularGauge, LinearGauge, BarGauge). Status: APPROVED (ADR 0021); chart geometry
+// APPROVED (ADR 0022).
 //
 // ThemeBuilder CSS styles only the HTML widgets; the SVG components take their colours from a registered viz theme.
 // This module is configuration only: it reads the --nx-* tokens that dist/web/nexavia.tokens.css resolved for the
@@ -11,10 +12,29 @@
 // Chart rules (foundations-v1 §5): one member data colour for a single measured series, neutral for comparison,
 // categorical colours only for unordered categories (the categorical palette starts with the member data colour, so a
 // single series gets it automatically), status colours only where the value IS a status.
+//
+// Chart geometry (ADR 0022, APPROVED; owner request 2026-12-18, "charts that look like ApexCharts"): rounded columns
+// (6 px, stacks too), 3 px lines with markers ringed in the surface colour, outlined translucent area fills, no value
+// axis line, no ticks, horizontal grid only, round legend markers at the top, a dashed vertical crosshair, an ease-out
+// entry, radial bars without end labels, slightly heavier sparklines and bullets without the zero line. Geometry only:
+// every colour, font and palette is the token mapping below; tooltips keep no blurred shadow (ADR 0012).
 import { registerTheme, currentTheme, refreshTheme } from "devextreme/viz/themes";
 import { registerPalette } from "devextreme/viz/palette";
 
 const tok = (name, el = document.documentElement) => getComputedStyle(el).getPropertyValue(name).trim();
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+/** Legend marker: a solid circle in the series colour (also for translucent area fills), faded while the series is hidden. */
+const roundMarker = (fallback) => (item, group) => {
+  const circle = document.createElementNS(SVG_NS, "circle");
+  const r = (item.marker?.size ?? 12) / 2;
+  circle.setAttribute("cx", String(r));
+  circle.setAttribute("cy", String(r));
+  circle.setAttribute("r", String(r - 1));
+  circle.setAttribute("fill", item.marker?.fill ?? fallback);
+  circle.setAttribute("opacity", String(item.series && item.series.isVisible && !item.series.isVisible() ? 0.35 : 1));
+  group.appendChild(circle);
+};
 
 export function nexaviaVizTokens(el = document.documentElement) {
   const t = (n) => tok(`--nx-${n}`, el);
@@ -37,6 +57,12 @@ export function nexaviaVizTokens(el = document.documentElement) {
 
 export function nexaviaVizTheme(T) {
   const font = (color = T.muted, size = 12, weight = 400) => ({ family: T.font, color, size, weight });
+  // Chart geometry (ADR 0022): see the header.
+  const point = { size: 8, border: { visible: true, width: 2, color: T.raised }, hoverStyle: { size: 10, border: { visible: true, width: 2, color: T.raised } } };
+  const line = { width: 3, point };
+  const area = { opacity: 0.22, border: { visible: true, width: 2.5 }, point: { visible: false } };
+  const bar = { cornerRadius: 6 };
+  const legendLayout = { verticalAlignment: "top", horizontalAlignment: "center", markerSize: 12, itemTextPosition: "right", columnItemSpacing: 20, markerTemplate: roundMarker(T.strong) };
   return {
     name: "nexavia.enterprise",
     font: font(T.muted),
@@ -81,14 +107,25 @@ export function nexaviaVizTheme(T) {
     },
     "chart:common:annotation": { font: font(T.text, 12), border: { color: T.strong }, color: T.raised, shadow: { opacity: 0 } },
     chart: {
+      commonSeriesSettings: {
+        bar, stackedbar: bar, fullstackedbar: bar, sidebysidestackedbar: bar, sidebysidefullstackedbar: bar, rangebar: bar,
+        line, spline: line, stepline: line, stackedline: line, fullstackedline: line, stackedspline: line, fullstackedspline: line,
+        area, splinearea: area, steparea: area, stackedarea: area, fullstackedarea: area, stackedsplinearea: area, fullstackedsplinearea: area, rangearea: area,
+        scatter: { point },
+      },
+      barGroupPadding: 0.35,
       commonPaneSettings: { border: { color: T.subtle } },
-      commonAxisSettings: { breakStyle: { color: T.strong } },
-      crosshair: { color: T.text2, horizontalLine: { color: T.text2 }, verticalLine: { color: T.text2 }, label: { backgroundColor: T.text, font: font(T.raised, 12) } },
+      commonAxisSettings: { breakStyle: { color: T.strong }, tick: { visible: false }, minorTick: { visible: false }, grid: { color: T.grid || T.subtle, opacity: 1 } },
+      argumentAxis: { color: T.subtle, grid: { visible: false } },
+      valueAxis: { visible: false, grid: { visible: true } },
+      crosshair: { color: T.strong, dashStyle: "dash", width: 1, horizontalLine: { visible: false }, verticalLine: { color: T.text2 }, label: { backgroundColor: T.text, font: font(T.raised, 12) } },
+      legend: legendLayout,
+      animation: { easing: "easeOutCubic", duration: 700 },
       zoomAndPan: { dragBoxStyle: { color: T.accent, opacity: 0.15 } },
       scrollBar: { color: T.strong },
     },
-    pie: { commonSeriesSettings: { border: { visible: true, color: T.raised, width: 2 }, label: { font: font(T.text, 12, 600), backgroundColor: T.raised, border: { visible: true, color: T.strong }, connector: { color: T.strong } } } },
-    polar: { commonAxisSettings: { color: T.strong, grid: { color: T.grid }, label: { font: font(T.muted, 12) } } },
+    pie: { legend: { ...legendLayout, verticalAlignment: "bottom" }, commonSeriesSettings: { border: { visible: true, color: T.raised, width: 2 }, label: { font: font(T.text, 12, 600), backgroundColor: T.raised, border: { visible: true, color: T.strong }, connector: { color: T.strong } } } },
+    polar: { legend: legendLayout, commonAxisSettings: { color: T.strong, grid: { color: T.grid }, label: { font: font(T.muted, 12) } } },
     gauge: {
       title: { font: font(T.text, 15, 700) }, subtitle: { font: font(T.text2, 12) },
       scale: { tick: { color: T.strong }, minorTick: { color: T.subtle }, label: { font: font(T.muted, 12) } },
@@ -99,7 +136,7 @@ export function nexaviaVizTheme(T) {
         textcloud: { color: T.series, text: { font: font(T.onAccent, 13, 700) } }, rectangleneedle: { color: T.series }, triangleneedle: { color: T.series },
       },
     },
-    barGauge: { backgroundColor: T.sunken, label: { font: font(T.text2, 12) }, title: { font: font(T.text, 15, 700) } },
+    barGauge: { backgroundColor: T.sunken, relativeInnerRadius: 0.45, label: { visible: false, font: font(T.text2, 12) }, title: { font: font(T.text, 15, 700) }, legend: { ...legendLayout, verticalAlignment: "bottom" } },
     rangeSelector: {
       scale: { tick: { color: T.strong, opacity: 0.6 }, minorTick: { color: T.subtle, opacity: 0.5 }, label: { font: font(T.muted, 12) }, breakStyle: { color: T.strong } },
       selectedRangeColor: T.accent,
@@ -125,10 +162,10 @@ export function nexaviaVizTheme(T) {
       group: { color: T.sunken, border: { color: T.raised }, label: { font: font(T.text, 12, 700) }, hoverStyle: { color: T.subtle }, selectionStyle: { color: T.subtle } },
     },
     sparkline: {
-      lineColor: T.series, lineWidth: 2, areaOpacity: 0.18, firstLastColor: T.text2, minColor: T.text2, maxColor: T.text2,
-      barPositiveColor: T.series, barNegativeColor: T.compare, winColor: T.series, lossColor: T.compare, pointColor: T.raised, pointSize: 4,
+      lineColor: T.series, lineWidth: 2.5, areaOpacity: 0.22, firstLastColor: T.text2, minColor: T.text2, maxColor: T.text2,
+      barPositiveColor: T.series, barNegativeColor: T.compare, winColor: T.series, lossColor: T.compare, pointColor: T.raised, pointSize: 6,
     },
-    bullet: { color: T.series, targetColor: T.text, targetWidth: 3 },
+    bullet: { color: T.series, targetColor: T.text, targetWidth: 3, showZeroLevel: false },
     funnel: { item: { border: { visible: true, color: T.raised, width: 2 } }, label: { font: font(T.text, 12, 600), connector: { color: T.strong } } },
     sankey: {
       label: { font: font(T.text, 12, 600), shadow: { opacity: 0 } },

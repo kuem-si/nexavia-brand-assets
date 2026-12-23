@@ -1,6 +1,6 @@
 # Nexavia brand assets
 
-Official, approved brand assets for **Nexavia** and its applications **Nexavia Enterprise** and **Nexavia Consumer** (working name). Identity release **v1.9.0**.
+Official, approved brand assets for **Nexavia** and its applications **Nexavia Enterprise** and **Nexavia Consumer** (working name). Identity release **v2.0.0**.
 
 Start with the brand guidelines: [`guidelines/nexavia-brand-guidelines-1.6.0.pdf`](guidelines/nexavia-brand-guidelines-1.6.0.pdf) (also as offline HTML, which follows light or dark mode).
 
@@ -40,6 +40,7 @@ For the Nexavia Enterprise web app (ABP with LeptonX Lite and DevExtreme). Each 
 | `web/devextreme/26.2.3/nexavia-devextreme.css` | The Nexavia layer (`@layer nexavia`) on top of the compiled theme. Colours come from the custom properties in `tokens/nexavia.tokens.css`. Since v1.9.0 it includes the refinements found in the first ABP app (editor focus, grid focus, editor buttons, scrollbars, Scheduler, Chat and more), so an app needs no CSS of its own for them. |
 | `web/devextreme/26.2.3/nexavia-dx-viz.js` | Theme and palettes for DevExtreme charts, gauges and maps (ES module, DevExtreme's public `registerTheme` / `registerPalette` API). Since v1.9.0 it also sets the chart geometry (rounded columns, horizontal grid, round legend markers). |
 | `web/leptonx-lite/6.0.0/nexavia-leptonx-lite.css` | Maps the LeptonX Lite 6.0.0 and Bootstrap custom properties to the Nexavia tokens (`@layer shell`). |
+| `web/leptonx-lite/6.0.0/nexavia-leptonx-lite-sidebar.css` | Since v2.0.0: the optional dark sidebar ("semi-dark"). With `<html data-nx-sidebar="dark">` the LeptonX Lite side menu uses the Dark token values (Dark high contrast when high contrast is on), while the top bar and content stay Light. Load it after the tokens. Generated from the tokens. |
 
 The compiled DevExtreme CSS and DevExtreme's icon font are not included: they are part of DevExtreme, which needs a DevExpress licence. Load order: `@layer shell, dx, nexavia, overrides;`, then the tokens, the compiled theme in `dx`, then `nexavia-devextreme.css`. Only Nexavia Enterprise has a DevExtreme theme so far.
 

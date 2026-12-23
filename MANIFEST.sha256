@@ -1,4 +1,4 @@
-8cc8ef32082edb33bb372d85d586188161e39dcfa594114f12810edfeb734bfe  ./README.md
+8a533bfc40529e31cda61021fc530a2f6ea20317358af5329e8c862a1edb6613  ./README.md
 73245805b9c87691499a34362de8b5f8e0c0f8378695b49619cc18be4177e3b3  ./app-icons/consumer/android-adaptive-background.svg
 b60f9ec298a4e7817fed26434feb650b0cf8466b8a52a98568eb1b4625b2538b  ./app-icons/consumer/android-adaptive-foreground.svg
 b60f9ec298a4e7817fed26434feb650b0cf8466b8a52a98568eb1b4625b2538b  ./app-icons/consumer/android-monochrome.svg
@@ -355,7 +355,7 @@ f59b5ea07ccacce0f1a76b17b9a011ea0b7e09d8ddf76b91f96be89e1d990b16  ./tokens/devex
 7b7d8f6110dea323f1467fe7f5480863d53b1d0015ae89ee615c8b4c5f97e164  ./tokens/devextreme/themebuilder-enterprise-dark.json
 f63b564f185883d03e21840302f4ff5122785a09adabc70bc946bac19a05d8f6  ./tokens/devextreme/themebuilder-enterprise-light-hc.json
 b573fbce27f629d3882941792d0c00e93606850da77a7dbe1032ddab13021952  ./tokens/devextreme/themebuilder-enterprise-light.json
-4b05a5af658c10ed8c2e38dad3c1acb200cc6ed0d92ecd80de8aae95c8e06b6f  ./tokens/nexavia.tokens.css
+8e50c1a3303e890f13f3c107a313e353e27a35abaef9adfe68641918970e18fc  ./tokens/nexavia.tokens.css
 6b25b4a8c27246c4350cac0ae46901f4db8cf630c3877d9c0d5faed9f41f1378  ./tokens/nexavia.tokens.json
 7977b6efcdfc149752cb71dcb2d7a131acf7d743f6db965ddb975726651154c6  ./ui/android-notification/consumer/res/drawable/ic_stat_nexavia.xml
 805de7a6c0638a8c9147c3a7e72d7afdf278ef92b04333ddba1de0a91db8d495  ./ui/android-notification/consumer/res/values-night/nexavia_system.xml
@@ -388,7 +388,7 @@ e5681549683b4b5ab21df47f3e9f670933f8dd68ac97875329de17bfb10d5148  ./web/consumer
 d0c393128b8d0029b82951f51992c0239e82be8b88865d7b324f1c4988118007  ./web/consumer/icon-192.png
 0fe7c19eefe8d108f60fbf6a2b537a9c117e51c04f7f99ffa43b7621bbd35ccb  ./web/consumer/icon-512.png
 efd73157c3bdb1845b0b5bdae2b9336e375f132cc6bd654c630710726380edd6  ./web/consumer/manifest.webmanifest
-f2a369bea87fb446a2a8cc94e6b0e2abecd045b5b8a50a930a7dbc0bca68bc02  ./web/devextreme/26.2.3/nexavia-devextreme.css
+31d57a207c91b605c72e9fe7f11e7fc6e101141ea60a7aed20ee09fa2716d090  ./web/devextreme/26.2.3/nexavia-devextreme.css
 f4e13b2b01b0eaeabb7cce109d5652e9e99c9c0259938bef1c43d26b911f0c13  ./web/devextreme/26.2.3/nexavia-dx-viz.js
 6af709f8424ecdc2c0699f1fae5423e14e8fd112e1a7ea1032eb4e7b69f24d3a  ./web/devextreme/26.2.3/themebuilder/nexavia-enterprise-dark-hc.json
 251034dd2ad9341b8f557bd03ca6053b642e87f9936d44fc8b83a1a1415b8682  ./web/devextreme/26.2.3/themebuilder/nexavia-enterprise-dark.json
@@ -401,4 +401,5 @@ cfa809decb3d9069c40ff90a7270e5d4f1fa0124f8a268f0beeba0bb6f60c438  ./web/enterpri
 8fba2dc5365f867a007777fb161dc6c6a380403979d05bc0ec32acc4756a5786  ./web/enterprise/icon-192.png
 d8938c4f02eeedd13635481c885e73fa0b87c5195adbd8d307605dfa72a84e9f  ./web/enterprise/icon-512.png
 efd73157c3bdb1845b0b5bdae2b9336e375f132cc6bd654c630710726380edd6  ./web/enterprise/manifest.webmanifest
-5d471b6f8f63e0bb82e735a23e4a918f9e742be88b533db914af42e345e3b156  ./web/leptonx-lite/6.0.0/nexavia-leptonx-lite.css
+ca6c9f14b0282072c5945223ceecb571cb23b608cee8b809c4d8a4c48768ceeb  ./web/leptonx-lite/6.0.0/nexavia-leptonx-lite-sidebar.css
+0496726fb5eb21078514de092fb15811149e393c729305f57dc1d00ae13c5c45  ./web/leptonx-lite/6.0.0/nexavia-leptonx-lite.css

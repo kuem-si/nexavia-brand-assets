@@ -10,7 +10,11 @@
      css/dx.nexavia-enterprise.<mode>.css   (layer dx)
      css/nexavia-devextreme.css             (this file, layer nexavia)
    No unscoped !important except in the reduced-motion block. No blurred shadows (ADR 0012): overlays keep the
-   DevExtreme platform shadow. Selectors use only public DevExtreme state classes. */
+   DevExtreme platform shadow. Selectors use only public DevExtreme state classes.
+
+   Invariant (checked by tools/check-layer.mjs on every build and --check, so every later version folder keeps it):
+   a rule that sets the horizontal padding of .dx-texteditor-input lists the same selector ending in
+   .dx-placeholder::before, and the other way round (placeholder twin, refinement 23). */
 @layer nexavia {
   /* This layer sits above the generated theme, so it never sets a colour on a broad selector: that would beat every
      state rule of the dx layer. Colours here are scoped to one state each. */
@@ -29,7 +33,11 @@
   .dx-dropdownbutton .dx-buttongroup { border-radius: var(--nx-component-control-radius); }
 
   :where(.dx-texteditor.dx-editor-outlined, .dx-texteditor.dx-editor-filled):not(.dx-textarea):not(.dx-htmleditor) { border-radius: calc(var(--nx-component-control-height) / 2); }
-  :where(.dx-texteditor.dx-editor-outlined, .dx-texteditor.dx-editor-filled):not(.dx-textarea):not(.dx-htmleditor):not(.dx-colorbox):not(.dx-tagbox):not(:where(.dx-timeview, .dx-colorview) *) .dx-texteditor-input { padding-inline-start: 14px; }
+  /* Placeholder twin (refinement 23): DevExtreme draws the placeholder as .dx-placeholder::before beside the input, with
+     the input's padding restated. A rule that moves the input's inline padding moves the placeholder too, or the caret of
+     an empty focused editor lands inside the placeholder's first letter. build-theme.mjs refuses an unpaired rule. */
+  :where(.dx-texteditor.dx-editor-outlined, .dx-texteditor.dx-editor-filled):not(.dx-textarea):not(.dx-htmleditor):not(.dx-colorbox):not(.dx-tagbox):not(:where(.dx-timeview, .dx-colorview) *) .dx-texteditor-input,
+  :where(.dx-texteditor.dx-editor-outlined, .dx-texteditor.dx-editor-filled):not(.dx-textarea):not(.dx-htmleditor):not(.dx-colorbox):not(.dx-tagbox):not(:where(.dx-timeview, .dx-colorview) *) .dx-placeholder::before { padding-inline-start: 14px; }
   :where(.dx-texteditor.dx-editor-outlined):not(.dx-textarea):not(.dx-htmleditor) .dx-texteditor-label { inset-inline-start: 5px; }
   .dx-textarea.dx-editor-outlined, .dx-htmleditor.dx-htmleditor-outlined { border-radius: var(--nx-radius-md); }
   .dx-tag-content { border-radius: var(--nx-component-control-radius); padding-inline: 10px 26px; }
@@ -38,10 +46,12 @@
   .dx-dropdowneditor-button { border-radius: 0 var(--nx-component-control-radius) var(--nx-component-control-radius) 0; }
   /* Compact editors inside pickers (time view hours/minutes, colour view channels) keep the base radius and padding. */
   :where(.dx-timeview, .dx-colorview) .dx-texteditor.dx-editor-outlined { border-radius: var(--nx-radius-sm); }
-  :where(.dx-timeview, .dx-colorview) .dx-texteditor.dx-editor-outlined .dx-texteditor-input { padding-inline-start: 6px; }
+  :where(.dx-timeview, .dx-colorview) .dx-texteditor.dx-editor-outlined .dx-texteditor-input,
+  :where(.dx-timeview, .dx-colorview) .dx-texteditor.dx-editor-outlined .dx-placeholder::before { padding-inline-start: 6px; }
   /* Editors inside grids and the filter row keep square cells for density. */
   :where(.dx-datagrid, .dx-treelist, .dx-pivotgrid, .dx-scheduler, .dx-cardview, .dx-filemanager, .dx-gantt) .dx-texteditor { border-radius: var(--nx-radius-sm); }
-  :where(.dx-datagrid, .dx-treelist, .dx-pivotgrid) .dx-texteditor .dx-texteditor-input { padding-inline-start: 9px; }
+  :where(.dx-datagrid, .dx-treelist, .dx-pivotgrid) .dx-texteditor .dx-texteditor-input,
+  :where(.dx-datagrid, .dx-treelist, .dx-pivotgrid) .dx-texteditor .dx-placeholder::before { padding-inline-start: 9px; }
 
   .dx-checkbox-icon { border-radius: 4px; }
   .dx-overlay-content, .dx-popup-wrapper > .dx-overlay-content, .dx-dropdowneditor-overlay > .dx-overlay-content { border-radius: var(--nx-radius-md); }
@@ -728,6 +738,13 @@
   :root[data-nx-contrast="more"] .dx-texteditor-buttons-container > .dx-button:is(.dx-state-hover, .dx-state-active):not(.dx-state-focused):not(.dx-dropdowneditor-button) {
     box-shadow: inset 0 0 0 1px var(--nx-color-text-primary);
   }
+
+  /* 23. Placeholder twin. DevExtreme draws the placeholder as .dx-placeholder::before next to the input and restates the
+     input's padding on it. The pill rule of "Shape" (14 px), the picker rule (6 px) and the grid rule (9 px) moved only
+     the input, so an empty focused editor showed its caret 5 px inside the placeholder's first letter (TextBox,
+     SelectBox, Autocomplete, DateBox, labelled editors; found in the Nexavia Enterprise app). Those rules now carry their
+     placeholder twins, kept there because later sections (7, the filter row) must still win over them. tools/check-layer.mjs
+     refuses an input padding rule without its twin, so the fault cannot return in this folder or in a copy of it. */
 
   /* Forced colours drop box shadows: the overlay goes back to a Highlight border, the underline to a thick border. */
   @media (forced-colors: active) {

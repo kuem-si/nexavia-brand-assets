@@ -2,18 +2,18 @@
   "schemaVersion": 1,
   "product": "nexavia",
   "kind": "assets",
-  "version": "v1.9.0",
-  "tag": "v1.9.0",
-  "approvedBy": "docs/decisions/0022-app-refinements-devextreme-leptonx-lite-release-v1.9.0.md",
+  "version": "v2.0.0",
+  "tag": "v2.0.0",
+  "approvedBy": "docs/decisions/0024-dark-sidebar-semi-dark-release-v2.0.0.md",
   "source": {
     "repository": "kuem-si/nexavia-visual-identity",
-    "tag": "v1.9.0",
-    "commit": "17672594d9a135807602cbc610f160ab2332d7d3"
+    "tag": "v2.0.0",
+    "commit": "5f1c09698b05b9b27c853c8fd34635805c2eff24"
   },
   "outputs": [
     {
       "path": "README.md",
-      "sha256": "8cc8ef32082edb33bb372d85d586188161e39dcfa594114f12810edfeb734bfe"
+      "sha256": "8a533bfc40529e31cda61021fc530a2f6ea20317358af5329e8c862a1edb6613"
     },
     {
       "path": "app-icons/consumer/android-adaptive-background.svg",
@@ -1441,7 +1441,7 @@
     },
     {
       "path": "tokens/nexavia.tokens.css",
-      "sha256": "4b05a5af658c10ed8c2e38dad3c1acb200cc6ed0d92ecd80de8aae95c8e06b6f"
+      "sha256": "8e50c1a3303e890f13f3c107a313e353e27a35abaef9adfe68641918970e18fc"
     },
     {
       "path": "tokens/nexavia.tokens.json",
@@ -1573,7 +1573,7 @@
     },
     {
       "path": "web/devextreme/26.2.3/nexavia-devextreme.css",
-      "sha256": "f2a369bea87fb446a2a8cc94e6b0e2abecd045b5b8a50a930a7dbc0bca68bc02"
+      "sha256": "31d57a207c91b605c72e9fe7f11e7fc6e101141ea60a7aed20ee09fa2716d090"
     },
     {
       "path": "web/devextreme/26.2.3/nexavia-dx-viz.js",
@@ -1624,8 +1624,12 @@
       "sha256": "efd73157c3bdb1845b0b5bdae2b9336e375f132cc6bd654c630710726380edd6"
     },
     {
+      "path": "web/leptonx-lite/6.0.0/nexavia-leptonx-lite-sidebar.css",
+      "sha256": "ca6c9f14b0282072c5945223ceecb571cb23b608cee8b809c4d8a4c48768ceeb"
+    },
+    {
       "path": "web/leptonx-lite/6.0.0/nexavia-leptonx-lite.css",
-      "sha256": "5d471b6f8f63e0bb82e735a23e4a918f9e742be88b533db914af42e345e3b156"
+      "sha256": "0496726fb5eb21078514de092fb15811149e393c729305f57dc1d00ae13c5c45"
     }
   ]
 }

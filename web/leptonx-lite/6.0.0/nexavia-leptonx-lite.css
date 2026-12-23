@@ -5,7 +5,11 @@
    Requires dist/web/nexavia.tokens.css. Status: APPROVED for LeptonX Lite 6.0.0 (ADR 0021); token values APPROVED (ADR 0003); shell surfaces at the end
    APPROVED (ADR 0022). */
 @layer shell {
-  :root[data-nx-member] {
+  /* The second selector re-declares the mapping on the side menu for the dark sidebar (semi-dark, PROPOSED, ADR 0024):
+     a custom property that refers to another one is resolved where it is declared, so without it the side menu would
+     inherit LeptonX and Bootstrap variables already resolved to the page's light values. */
+  :root[data-nx-member],
+  :root[data-nx-member][data-nx-sidebar="dark"] .lpx-sidebar-container {
     /* LeptonX Lite brand and contextual colours */
     --lpx-brand: var(--nx-member-accent);
     --lpx-primary: var(--nx-member-accent);
@@ -48,7 +52,8 @@
     --bs-border-radius-lg: var(--nx-radius-lg);
     --bs-border-radius-pill: var(--nx-radius-pill);
   }
-  :root[data-nx-member][data-nx-theme="dark"] { --lpx-logo: url("/images/nexavia/nexavia-enterprise-lockup-dark.svg"); }
+  :root[data-nx-member][data-nx-theme="dark"],
+  :root[data-nx-member][data-nx-sidebar="dark"] .lpx-sidebar-container { --lpx-logo: url("/images/nexavia/nexavia-enterprise-lockup-dark.svg"); }
   .btn-primary { --bs-btn-bg: var(--nx-member-accent); --bs-btn-border-color: var(--nx-member-accent); --bs-btn-color: var(--nx-member-on-accent);
     --bs-btn-hover-bg: color-mix(in oklch, var(--nx-member-accent) 88%, black); --bs-btn-hover-border-color: transparent; --bs-btn-hover-color: var(--nx-member-on-accent);
     border-radius: var(--nx-component-control-radius); }
@@ -465,5 +470,17 @@
   }
   :root[data-nx-member] .lpx-footer {
     border-top-color: var(--nx-color-border-subtle);
+  }
+
+  /* ==== Dark sidebar, "semi-dark" (PROPOSED, ADR 0024) ===========================================================
+     <html data-nx-sidebar="dark"> with the Light appearance: the desktop side menu (.lpx-sidebar-container: lockup,
+     menu filter, menu, tenant card and "Powered by Nexavia") uses the Dark token values; the top bar, toolbars, content,
+     dialogs and dropdowns keep Light. With high contrast on, the side menu uses Dark high contrast and the rest Light high
+     contrast. The token values come from nexavia-leptonx-lite-sidebar.css (generated); the rules above already read
+     tokens, so they follow inside the side menu. Only the container itself needs a surface and a text colour here. The
+     mobile navbar is a top bar and stays light. In the Dark appearance the attribute changes nothing. */
+  :root[data-nx-member][data-nx-sidebar="dark"] .lpx-sidebar-container {
+    background-color: var(--nx-color-surface-canvas);
+    color: var(--nx-color-text-secondary);
   }
 }
